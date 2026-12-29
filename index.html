@@ -26,7 +26,7 @@
 :root{color-scheme:light;--bg:#fff7ea;--navy:#0b2358;--orange:#f26200;--green:#23894a;--tan:#ffe9c7;--soft:#4c5a7d;--gap:max(16px,calc((100% - 1120px)/2));--sh:0 4px 16px rgb(120 80 20/.13)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--navy);font:500 1rem/1.75 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--navy);font:500 1rem/1.75 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 img,svg{display:block;max-width:100%}
 .defs{position:absolute;width:0;height:0}
 .i{width:1.35em;height:1.35em;flex:none}
@@ -35,7 +35,7 @@ ul,ol{list-style:none;padding:0}
 p,li{text-wrap:pretty}
 .nb{white-space:nowrap}
 .o{color:var(--orange)}.g{color:var(--green)}
-h1,h2,h3{font-weight:800;line-height:1.35;word-break:auto-phrase}
+h1,h2,h3{font-weight:800;line-height:1.35}
 h3{font-size:1.15rem}
 a{color:inherit}
 section{padding:clamp(30px,4vw,52px) var(--gap);scroll-margin-top:4px}
@@ -64,7 +64,7 @@ h1{font-size:clamp(1.3rem,7.35vw,3rem);line-height:1.4}
 h1>span{display:block;white-space:nowrap}
 .u{text-decoration:underline;text-decoration-color:#ff6b00;text-decoration-thickness:.07em;text-underline-offset:.2em}
 .u.g{color:inherit;text-decoration-color:#2fa35b;text-decoration-thickness:.15em}
-.sub{margin-top:8px;font-weight:800;font-size:clamp(.93rem,3.9vw,1.25rem);line-height:1.7;word-break:auto-phrase}
+.sub{margin-top:8px;font-weight:800;font-size:clamp(.93rem,3.9vw,1.25rem);line-height:1.7}
 .chips{margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:12px;background:#fffdf9;box-shadow:var(--sh);font-weight:800;font-size:.84rem;line-height:1.5}
 .scene{position:relative;overflow:hidden;border-radius:20px 20px 0 0}
@@ -96,16 +96,16 @@ h1>span{display:block;white-space:nowrap}
 .ready span{flex:1;font-size:.9rem}
 
 table{width:100%;margin:20px 0;border-collapse:collapse;line-height:1.5}
-th,td{padding:13px 8px 13px 0;text-align:left;border-bottom:2px solid var(--tan);word-break:auto-phrase}
+th,td{padding:13px 8px 13px 0;text-align:left;border-bottom:2px solid var(--tan)}
 thead th{font-size:.875rem;color:var(--soft);padding-block:6px}
 tbody th{font-size:1.05rem;font-weight:800;white-space:nowrap}
-.lead{max-width:48em}
+.lead{max-width:none}
 .why ol{counter-reset:n;margin:24px 0;display:grid;gap:14px}
 .why li{counter-increment:n;padding:22px 20px;display:grid;grid-template-columns:2.8rem 1fr}
 .why li::before{content:counter(n);font-weight:800;font-size:2rem;line-height:1;color:var(--orange)}
 .why li:nth-child(even)::before{color:var(--green)}
 .why li p{margin-top:.4em}
-.close{font-weight:800;font-size:1.12rem;max-width:44em}
+.close{font-weight:800;font-size:1.12rem}
 .items{display:grid;gap:12px;margin-bottom:20px}
 .art{width:96px;height:auto;flex:none}
 .items li{display:flex;align-items:center;gap:18px;padding:16px 20px;font-weight:800;font-size:1.15rem;line-height:1.5}
@@ -120,7 +120,8 @@ footer ul{margin:16px 0 10px}
 footer a{display:inline-block;padding:9px 0;text-underline-offset:4px}
 footer :focus-visible{outline-color:#fff}
 
-@media(max-width:359px){.tag{font-size:.58rem}.card h3{font-size:1rem}.badge{font-size:.75rem;padding-inline:8px}}
+@media(max-width:480px){table{font-size:.9rem}th,td{padding-right:6px}tbody th{font-size:.95rem}}
+@media(max-width:359px){td{word-break:normal;overflow-wrap:anywhere}.tag{font-size:.58rem}.card h3{font-size:1rem}.badge{font-size:.75rem;padding-inline:8px}}
 @media(min-width:760px){
   .card{grid-template-columns:30% 1fr;grid-template-rows:1fr auto;gap:12px 28px;padding:14px}
   .pic,.pic.mori{grid-row:1/3;aspect-ratio:16/10}
@@ -156,15 +157,15 @@ footer :focus-visible{outline-color:#fff}
 </svg>
 <header>
   <a class="logo" href="./"><img src="assets/logo.svg" width="415" height="116" alt="dicekids（ダイスきっず）"></a>
-  <a class="how" href="#rules"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>あそび方</a>
+  <a class="how" href="#rules"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>あ<wbr>そび方</a>
   <details id="menu">
     <summary aria-label="メニュー"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 6h22M3 14h22M3 22h22" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></summary>
     <nav class="menu" aria-label="ページ内リンク">
       <a href="#games">ゲーム一覧</a>
-      <a href="#rules">あそび方</a>
-      <a href="#why">本物のサイコロを使う理由</a>
-      <a href="#need">必要なもの</a>
-      <a href="#buy">買える場所</a>
+      <a href="#rules">あ<wbr>そび方</a>
+      <a href="#why">本物の<wbr>サイコロを<wbr>使う<wbr>理由</a>
+      <a href="#need">必要な<wbr>もの</a>
+      <a href="#buy">買える<wbr>場所</a>
     </nav>
   </details>
 </header>
@@ -174,107 +175,107 @@ footer :focus-visible{outline-color:#fff}
   <svg class="blob" viewBox="0 0 280 330" aria-hidden="true"><path d="M130 0C220-5 285 70 280 160 276 240 235 325 150 328 60 330 0 240 0 160 0 80 50 5 130 0Z" fill="currentColor"/></svg>
   <svg class="fly" viewBox="0 0 200 90" aria-hidden="true"><path d="M6 46C40 8 90 2 130 28" fill="none" stroke="#0b2358" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 13"/><g color="#0b2358" transform="rotate(14 165 55)"><use href="#die" x="135" y="24" width="60" height="62"/></g></svg>
   <div class="text">
-    <h1><span>本物のサイコロで</span><span><span class="o u">遊ぶ</span>、<span class="o">チンチロ</span>のゲーム集</span></h1>
-    <p class="sub"><span class="g u">おうち</span>のサイコロとスマホで、いっしょに盛り上がろう！</p>
+    <h1><span>本物の<wbr>サイコロで</span><span><span class="o u">遊ぶ</span>、<span class="o">チンチロ</span>の<wbr>ゲーム集</span></h1>
+    <p class="sub"><span class="g u">おうち</span>の<wbr>サイコロと<wbr>スマホで、<wbr>いっしょに<wbr>盛り<wbr>上がろう！</p>
     <ul class="chips">
-      <li><svg class="i" aria-hidden="true"><use href="#die"/></svg>本物のサイコロを使う</li>
-      <li><span class="o"><svg class="i" aria-hidden="true"><use href="#people"/></svg></span>親子で対戦・共闘</li>
-      <li><span class="g"><svg class="i" aria-hidden="true"><use href="#shield"/></svg></span>小学生にやさしい</li>
+      <li><svg class="i" aria-hidden="true"><use href="#die"/></svg>本物の<wbr>サイコロを<wbr>使う</li>
+      <li><span class="o"><svg class="i" aria-hidden="true"><use href="#people"/></svg></span>親子で<wbr>対戦・共闘</li>
+      <li><span class="g"><svg class="i" aria-hidden="true"><use href="#shield"/></svg></span>小学生に<wbr>やさしい</li>
     </ul>
   </div>
   <div class="scene">
-    <img src="assets/hero-scene.webp?v=2" width="1600" height="836" fetchpriority="high" alt="チンチロのサイコロ3個とお椀をスマホで読み取る画面">
+    <img src="assets/hero-scene.webp?v=3" width="1600" height="836" fetchpriority="high" alt="チンチロのサイコロ3個とお椀をスマホで読み取る画面">
     <svg class="wave" viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C200-14 420 34 640 34 800 34 900 14 1000 2V50H0Z" fill="currentColor"/></svg>
-    <p class="tag a"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>サイコロを入れて、<br>スマホで<span class="o">スキャン！</span></span></p>
-    <p class="tag b"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>3つのサイコロで判定</span></p>
+    <p class="tag a"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>サイコロを<wbr>入れて、<br>スマホで<span class="o">スキャン！</span></span></p>
+    <p class="tag b"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>3つの<wbr>サイコロで<wbr>判定</span></p>
   </div>
 </section>
 
 <section class="games" id="games">
-  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>チンチロのゲーム一覧</span></h2>
+  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>チンチロの<wbr>ゲーム一覧</span></h2>
   <ul class="cards">
     <li class="card" style="--c:var(--orange)">
       <div class="pic monster"><img src="assets/logo-chinchiro.png" width="900" height="900" loading="lazy" alt="チンチロモンスターのロゴ"></div>
       <div class="body">
         <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>2人対戦</span>
         <h3><span class="o">チンチロ</span>モンスター</h3>
-        <p>本物のサイコロでモンスターを召喚して戦う、2人対戦の運バトル。</p>
+        <p>本物の<wbr>サイコロで<wbr>モンスターを<wbr>召喚して<wbr>戦う、<wbr>2人対戦の<wbr>運バトル。</p>
       </div>
-      <a class="btn" href="https://goisnoun.github.io/dice-battle-v2/" aria-label="チンチロモンスターであそぶ">あそぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+      <a class="btn" href="https://goisnoun.github.io/dice-battle-v2/" aria-label="チンチロモンスターであそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
     </li>
     <li class="card" style="--c:var(--green)">
       <div class="pic oni"><img src="assets/logo-chirotaro.png" width="900" height="472" loading="lazy" alt="鬼すぎチロ太郎 〜共闘無理ゲー〜のロゴ"></div>
       <div class="body">
         <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>3人共闘・無理ゲー</span>
         <h3><span class="g">鬼すぎ</span>チロ太郎 <span class="nb">〜共闘無理ゲー〜</span></h3>
-        <p>家来3人でサイコロを振って鬼に挑む共闘ゲーム。討伐確率は<span class="nb">約30%</span>・<span class="nb">約10%</span>・<span class="nb">約1%</span>。</p>
+        <p>家来3人で<wbr>サイコロを<wbr>振って<wbr>鬼に<wbr>挑む共闘ゲーム。<wbr>討伐確率は<span class="nb">約30%</span>・<span class="nb">約10%</span>・<span class="nb">約1%</span>。</p>
       </div>
-      <a class="btn" href="https://goisnoun.github.io/chirotaro/" aria-label="鬼すぎチロ太郎であそぶ">あそぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+      <a class="btn" href="https://goisnoun.github.io/chirotaro/" aria-label="鬼すぎチロ太郎であそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
     </li>
     <li class="card" style="--c:var(--navy)">
       <div class="pic mori"><img src="assets/kv-mori.webp" width="1200" height="900" loading="lazy" alt="大きなスープ鍋を森のどうぶつたちが囲む、チンチロの森のメインビジュアル"></div>
       <div class="body">
-        <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>みんなでチンチロ</span>
-        <h3>チンチロの森</h3>
-        <p>絵本「森のどうぶつとおいしいスープ」の世界で遊ぶ、みんなでワイワイのチンチロ。勝つたび木の実が増える。</p>
+        <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>みんなで<wbr>チンチロ</span>
+        <h3>チンチロの<wbr>森</h3>
+        <p>絵本<wbr>「森の<wbr>どうぶつと<wbr>おいしい<wbr>スープ」&#8288;の<wbr>世界で<wbr>遊ぶ、<wbr>みんなで<wbr>ワイワイの<wbr>チンチロ。<wbr>勝つたび木の<wbr>実が<wbr>増える。</p>
       </div>
-      <a class="btn" href="https://goisnoun.github.io/chinchiro-mori/" aria-label="チンチロの森であそぶ">あそぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+      <a class="btn" href="https://goisnoun.github.io/chinchiro-mori/" aria-label="チンチロの森であそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
     </li>
   </ul>
-  <a class="ready" href="#need"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span><b>サイコロは3つ用意してね</b>100均のサイコロ3個とお椀とスマホで、親子で遊べる無料ブラウザゲーム</span><svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+  <a class="ready" href="#need"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span><b>サイコロは<wbr>3つ用意してね</b>100均の<wbr>サイコロ3個とお椀と<wbr>スマホで、<wbr>親子で<wbr>遊べる<wbr>無料ブラウザゲーム</span><svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
 </section>
 
 <section class="rules" id="rules">
-  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>チンチロってなに？ ルールと役のきほん</span></h2>
+  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>チンチロってなに？<wbr> ルールと<wbr>役の<wbr>きほん</span></h2>
   <div class="panel">
-  <p class="lead">チンチロ（チンチロリン）は、サイコロ3個をお椀の中で振って、出た目の役で競う日本の伝統的なサイコロ遊びです。振るのは最大3回まで。役の強さ比べで勝負が決まります。</p>
+  <p class="lead">チンチロ<wbr>（チンチロリン）&#8288;は、<wbr>サイコロ3個を<wbr>お椀の<wbr>中で<wbr>振って、<wbr>出た目の<wbr>役で<wbr>競う<wbr>日本の<wbr>伝統的な<wbr>サイコロ<wbr>遊びです。<wbr>振るのは<wbr>最大3回まで。<wbr>役の<wbr>強さ比べで<wbr>勝負が<wbr>決まります。</p>
   <table>
-    <thead><tr><th scope="col">役</th><th scope="col">出る目</th><th scope="col">強さ</th></tr></thead>
+    <thead><tr><th scope="col">役</th><th scope="col">出る<wbr>目</th><th scope="col">強さ</th></tr></thead>
     <tbody>
       <tr><th scope="row">ピンゾロ</th><td>1・1・1</td><td>いちばん強い役</td></tr>
-      <tr><th scope="row">アラシ</th><td>同じ目が3つ（ピンゾロ以外）</td><td>とても強い</td></tr>
+      <tr><th scope="row">アラシ</th><td>同じ<wbr>目が<wbr>3つ<wbr>（ピンゾロ以外）</td><td>とても<wbr>強い</td></tr>
       <tr><th scope="row">シゴロ</th><td>4・5・6</td><td>強い役</td></tr>
-      <tr><th scope="row">目あり</th><td>同じ目が2つ＋残りの目</td><td>残りの目が大きいほど強い</td></tr>
+      <tr><th scope="row">目<wbr>あり</th><td>同じ<wbr>目が<wbr>2つ＋残りの<wbr>目</td><td>残りの<wbr>目が<wbr>大きいほど<wbr>強い</td></tr>
       <tr><th scope="row">ヒフミ</th><td>1・2・3</td><td>弱い役</td></tr>
-      <tr><th scope="row">目なし</th><td>役がない</td><td>もう一度振れる（3回まで）</td></tr>
+      <tr><th scope="row">目なし</th><td>役が<wbr>ない</td><td>もう<wbr>一度<wbr>振れる<wbr>（3回まで）</td></tr>
     </tbody>
   </table>
-  <p class="lead">ルールはゲームごとに少しずつ違います。各ゲームのページで遊び方を説明しています。</p>
+  <p class="lead">ルールは<wbr>ゲームごとに<wbr>少しずつ<wbr>違います。<wbr>各ゲームの<wbr>ページで<wbr>遊び方を<wbr>説明しています。</p>
   </div>
 </section>
 
 <section class="why" id="why">
-  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>なぜ、デジタルで完結せず、本物のサイコロを使うのか</span></h2>
-  <p class="lead">スマホの中だけで完結するゲームなら、サイコロは画面の中で振れば十分です。でも dicekids のゲームは、わざわざ本物のサイコロとお椀を用意してもらいます。理由はシンプルで、そのほうが、みんなで遊ぶ時間がずっと楽しくなるからです。</p>
+  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>なぜ、<wbr>デジタルで<wbr>完結せず、<wbr>本物の<wbr>サイコロを<wbr>使うのか</span></h2>
+  <p class="lead">スマホの<wbr>中だけで<wbr>完結する<wbr>ゲームなら、<wbr>サイコロは<wbr>画面の<wbr>中で<wbr>振れば<wbr>十分です。<wbr>でも<wbr> dicekids の<wbr>ゲームは、<wbr>わざわざ本物の<wbr>サイコロとお椀を<wbr>用意して<wbr>もらいます。<wbr>理由は<wbr>シンプルで、<wbr>その<wbr>ほうが、<wbr>みんなで<wbr>遊ぶ時間が<wbr>ずっと<wbr>楽しくなるからです。</p>
   <ol>
-    <li><div><h3>全員の目が、サイコロと相手の顔を見るから</h3><p>画面の中のサイコロだと、つい自分の画面に見入ってしまいます。本物のサイコロがお椀の中で転がると、子どもも大人も、みんなの視線が同じ場所に集まります。「出るな、出るな」「やった！」の声も自然に上がります。</p></div></li>
-    <li><div><h3>いかさまが、できないから</h3><p>本物のサイコロは、誰にも細工ができません。強い役が出ても、弱い役が出ても、それは本当の運。だから負けても納得できるし、勝ったら心から喜べます。</p></div></li>
-    <li><div><h3>遊びながら、数と確率に触れられるから</h3><p>サイコロの目を数える、合計を考える、あと何が出れば勝てるか予想する。チンチロは、遊んでいるだけで自然に数や確率と触れ合う遊びです。</p></div></li>
-    <li><div><h3>誰でも、<span class="nb">今日から入れるから</span></h3><p>必要なのは、同じ大きさのサイコロ3個とお椀、そしてスマホ1台。全部100均でそろいます。アプリのインストールもいりません。</p></div></li>
-    <li><div><h3>スマホは脇役、人間が主役だから</h3><p>dicekids では、スマホの仕事は「目を読むこと」と「盛り上げること」だけです。サイコロを振るのも、ドキドキするのも、喜ぶのも人間です。</p></div></li>
+    <li><div><h3>全員の<wbr>目が、<wbr>サイコロと<wbr>相手の<wbr>顔を<wbr>見るから</h3><p>画面の<wbr>中の<wbr>サイコロだと、<wbr>つい<wbr>自分の<wbr>画面に<wbr>見入ってしまいます。<wbr>本物の<wbr>サイコロが<wbr>お椀の<wbr>中で<wbr>転がると、<wbr>子どもも<wbr>大人も、<wbr>みんなの<wbr>視線が<wbr>同じ<wbr>場所に<wbr>集まります。<wbr>「出るな、<wbr>出るな」<wbr>「やった！」&#8288;の<wbr>声も<wbr>自然に<wbr>上がります。</p></div></li>
+    <li><div><h3>いかさまが、<wbr>できないから</h3><p>本物の<wbr>サイコロは、<wbr>誰にも<wbr>細工が<wbr>できません。<wbr>強い役が<wbr>出ても、<wbr>弱い役が<wbr>出ても、<wbr>それは<wbr>本当の<wbr>運。<wbr>だから<wbr>負けても<wbr>納得できるし、<wbr>勝ったら<wbr>心から<wbr>喜べます。</p></div></li>
+    <li><div><h3>遊びながら、<wbr>数と<wbr>確率に<wbr>触れられるから</h3><p>サイコロの<wbr>目を<wbr>数える、<wbr>合計を<wbr>考える、<wbr>あと<wbr>何が<wbr>出れば<wbr>勝てるか<wbr>予想する。<wbr>チンチロは、<wbr>遊んでいるだけで<wbr>自然に<wbr>数や<wbr>確率と<wbr>触れ合う<wbr>遊びです。</p></div></li>
+    <li><div><h3>誰でも、<span class="nb">今<wbr>日から<wbr>入れるから</span></h3><p>必要なのは、<wbr>同じ<wbr>大きさの<wbr>サイコロ3個とお椀、<wbr>そして<wbr>スマホ1台。<wbr>全部<wbr>100均で<wbr>そろいます。<wbr>アプリの<wbr>インストールも<wbr>いりません。</p></div></li>
+    <li><div><h3>スマホは<wbr>脇役、<wbr>人間が<wbr>主役だから</h3><p>dicekids では、<wbr>スマホの<wbr>仕事は<wbr>「目を<wbr>読むこと」&#8288;と<wbr>「盛り上げる<wbr>こと」&#8288;だけです。<wbr>サイコロを<wbr>振るのも、<wbr>ドキドキするのも、<wbr>喜ぶのも<wbr>人間です。</p></div></li>
   </ol>
-  <p class="close">サイコロ3個とお椀があれば、今日の食卓が遊び場になります。dicekids のチンチロで、親子の<span class="nb">「もう一回！」</span>をどうぞ。</p>
+  <p class="close">サイコロ3個とお椀が<wbr>あれば、<wbr>今日の<wbr>食卓が<wbr>遊び場に<wbr>なります。<wbr>dicekids の<wbr>チンチロで、<wbr>親子の<span class="nb">「もう一回！」を</span><wbr>どうぞ。</p>
 </section>
 
 <section class="need" id="need">
-  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>遊ぶのに必要なもの</span></h2>
+  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>遊ぶのに<wbr>必要な<wbr>もの</span></h2>
   <ul class="items">
-    <li><svg class="art" viewBox="0 0 110 100" aria-hidden="true"><g transform="translate(29 -2) scale(.5)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.5" cy="0.5" r=".17"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.25" cy="0.25" r="0.1"/><circle cx="0.5" cy="0.5" r="0.1"/><circle cx="0.75" cy="0.75" r="0.1"/></g></g><g transform="translate(4 40) scale(.55)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#0b2358"><circle cx="0.27" cy="0.27" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.73" r="0.1"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.5" cy="0.5" r="0.17"/></g></g><g transform="translate(50 40) scale(.55)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#e02b20"><circle cx="0.5" cy="0.5" r="0.17"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.25" cy="0.25" r="0.1"/><circle cx="0.5" cy="0.5" r="0.1"/><circle cx="0.75" cy="0.75" r="0.1"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g></g></svg><div>サイコロ3個<small>同じ大きさ</small></div></li>
-    <li><svg class="art" viewBox="0 0 110 100" aria-hidden="true"><path d="M8 38C10 72 30 88 55 88S100 72 102 38Z" fill="#ff8a33"/><path d="M70 86C90 78 101 62 102 38H88C88 60 82 76 70 86Z" fill="#e56a10"/><path d="M38 86h34l-3 9H41Z" fill="#e56a10" stroke="#0b2358" stroke-width="3.500" stroke-linejoin="round"/><path d="M8 38C10 72 30 88 55 88S100 72 102 38" fill="none" stroke="#0b2358" stroke-width="3.500"/><ellipse cx="55" cy="38" rx="47" ry="15" fill="#ffe9c7" stroke="#0b2358" stroke-width="3.500"/></svg><div>お椀</div></li>
-    <li><svg class="art" viewBox="0 0 110 100" aria-hidden="true"><rect x="28" y="4" width="54" height="92" rx="10" fill="#0b2358"/><rect x="33" y="13" width="44" height="72" rx="4" fill="#fff7ea"/><path d="M38 33v-9h9M63 24h9v9M72 65v9h-9M47 74h-9v-9" fill="none" stroke="#2fa35b" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(37.500 31) scale(.35)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#e02b20"><circle cx="0.5" cy="0.5" r="0.17"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.25" cy="0.25" r="0.1"/><circle cx="0.5" cy="0.5" r="0.1"/><circle cx="0.75" cy="0.75" r="0.1"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g></g><circle cx="55" cy="90.500" r="2.500" fill="#fff7ea"/></svg><div>スマホ<small>またはタブレット</small></div></li>
+    <li><svg class="art" viewBox="0 0 110 100" aria-hidden="true"><g transform="translate(29 -2) scale(.5)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.5" cy="0.5" r=".17"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.25" cy="0.25" r="0.1"/><circle cx="0.5" cy="0.5" r="0.1"/><circle cx="0.75" cy="0.75" r="0.1"/></g></g><g transform="translate(4 40) scale(.55)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#0b2358"><circle cx="0.27" cy="0.27" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.73" r="0.1"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.5" cy="0.5" r="0.17"/></g></g><g transform="translate(50 40) scale(.55)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#e02b20"><circle cx="0.5" cy="0.5" r="0.17"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.25" cy="0.25" r="0.1"/><circle cx="0.5" cy="0.5" r="0.1"/><circle cx="0.75" cy="0.75" r="0.1"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g></g></svg><div>サイコロ3個<small>同じ<wbr>大きさ</small></div></li>
+    <li><svg class="art" viewBox="0 0 110 100" aria-hidden="true"><path d="M8 38C10 72 30 88 55 88S100 72 102 38Z" fill="#7d3520"/><path d="M70 86C90 78 101 62 102 38H88C88 60 82 76 70 86Z" fill="#54200f"/><path d="M38 86h34l-3 9H41Z" fill="#54200f" stroke="#0b2358" stroke-width="3.500" stroke-linejoin="round"/><path d="M8 38C10 72 30 88 55 88S100 72 102 38" fill="none" stroke="#0b2358" stroke-width="3.500"/><ellipse cx="55" cy="38" rx="47" ry="15" fill="#b4623f" stroke="#0b2358" stroke-width="3.500"/></svg><div>お椀</div></li>
+    <li><svg class="art" viewBox="0 0 110 100" aria-hidden="true"><rect x="28" y="4" width="54" height="92" rx="10" fill="#0b2358"/><rect x="33" y="13" width="44" height="72" rx="4" fill="#fff7ea"/><path d="M38 33v-9h9M63 24h9v9M72 65v9h-9M47 74h-9v-9" fill="none" stroke="#2fa35b" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(37.500 31) scale(.35)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#e02b20"><circle cx="0.5" cy="0.5" r="0.17"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.25" cy="0.25" r="0.1"/><circle cx="0.5" cy="0.5" r="0.1"/><circle cx="0.75" cy="0.75" r="0.1"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g></g><circle cx="55" cy="90.500" r="2.500" fill="#fff7ea"/></svg><div>スマホ<small>または<wbr>タブレット</small></div></li>
   </ul>
-  <p class="lead">サイコロもお椀も、全部100均でそろいます。アプリのインストールは不要。ブラウザですぐ遊べて、無料です。</p>
+  <p class="lead">サイコロも<wbr>お椀も、<wbr>全部<wbr>100均で<wbr>そろいます。<wbr>アプリの<wbr>インストールは<wbr>不要。<wbr>ブラウザですぐ<wbr>遊べて、<wbr>無料です。</p>
 </section>
 
 <section class="buy" id="buy">
-  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>サイコロはどこで買える？</span></h2>
+  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>サイコロは<wbr>どこで<wbr>買える？</span></h2>
   <div class="panel">
-  <p class="lead">100均（ダイソー／セリア／キャンドゥ）で買えます。売り場の目安は、おもちゃ・ゲーム売り場やパーティーグッズ売り場。お椀も同じ店でそろいます。</p>
+  <p class="lead">100均<wbr>（ダイソー／セリア／キャンドゥ）&#8288;で<wbr>買えます。<wbr>売り場の<wbr>目安は、<wbr>おもちゃ・<wbr>ゲーム売り場や<wbr>パーティーグッズ売り場。<wbr>お椀も<wbr>同じ店で<wbr>そろいます。</p>
   <ul>
-    <li>同じ大きさのサイコロを3個そろえてください。</li>
-    <li>大きめのサイコロの方が、スマホで読み取りやすいです。</li>
+    <li>同じ<wbr>大きさの<wbr>サイコロを<wbr>3個そろえてください。</li>
+    <li>大きめの<wbr>サイコロの<wbr>方が、<wbr>スマホで<wbr>読み取りやすいです。</li>
   </ul>
-  <p class="note">※店舗ごとの在庫は店によります。</p>
+  <p class="note">※店舗ごとの<wbr>在庫は<wbr>店に<wbr>よります。</p>
   </div>
 </section>
 
@@ -285,7 +286,7 @@ footer :focus-visible{outline-color:#fff}
   <ul>
     <li><a href="https://goisnoun.github.io/dice-battle-v2/">チンチロモンスター</a></li>
     <li><a href="https://goisnoun.github.io/chirotaro/">鬼すぎチロ太郎 〜共闘無理ゲー〜</a></li>
-    <li><a href="https://goisnoun.github.io/chinchiro-mori/">チンチロの森</a></li>
+    <li><a href="https://goisnoun.github.io/chinchiro-mori/">チンチロの<wbr>森</a></li>
   </ul>
   <p>運営：<a href="https://goisnoun.github.io/masked-fruit/">覆面フルーツカンパニー</a></p>
 </footer>

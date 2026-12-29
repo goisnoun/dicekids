@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チンチロのゲーム集 dicekids（ダイスきっず）｜本物のサイコロ×スマホで親子で遊べる</title>
+<meta name="description" content="チンチロは、サイコロ3個とお椀で遊ぶ日本の伝統あそび。dicekidsは、本物のサイコロとスマホで遊ぶ無料の親子向けチンチロゲーム集です。2人対戦・みんなで共闘など、ブラウザですぐ遊べます。">
+<link rel="canonical" href="https://goisnoun.github.io/dicekids/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dicekids（ダイスきっず）">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://goisnoun.github.io/dicekids/">
+<meta property="og:title" content="チンチロのゲーム集 dicekids（ダイスきっず）｜本物のサイコロ×スマホで親子で遊べる">
+<meta property="og:description" content="チンチロは、サイコロ3個とお椀で遊ぶ日本の伝統あそび。dicekidsは、本物のサイコロとスマホで遊ぶ無料の親子向けチンチロゲーム集です。2人対戦・みんなで共闘など、ブラウザですぐ遊べます。">
+<meta property="og:image" content="https://goisnoun.github.io/dicekids/assets/hero.jpg">
+<meta property="og:image:width" content="1028">
+<meta property="og:image:height" content="1016">
+<meta property="og:image:alt" content="チンチロのサイコロ3個とお椀をスマホで読み取る画面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fff4dc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --cream:#fff4dc; --paper:#fffcf5; --ink:#3b2314; --soft:#6b4a33;
+  --wood:#c98a4b; --wood-line:#b57638; --wood-deep:#5a3219; --red:#c9281e; --line:#ead3ab;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 1rem/1.8 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;word-break:auto-phrase;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol{margin:0}
+p,li{word-break:normal;text-wrap:pretty}
+.nb{white-space:nowrap}
+h1,h2,h3{word-break:auto-phrase;font-weight:800;line-height:1.35;text-wrap:balance}
+h2{font-size:clamp(1.5rem,1.2rem + 1.6vw,2.25rem);margin-bottom:.7em}
+h3{font-size:1.2rem}
+section,footer{padding:clamp(48px,7vw,88px) max(20px,calc((100% - 1080px)/2))}
+.lead{max-width:44em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 32px;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:1.1rem;text-decoration:none;box-shadow:0 4px 0 #8c1710}
+.btn:hover{background:#b52118}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8c1710}
+
+.wood{background:repeating-linear-gradient(0deg,var(--wood) 0 78px,var(--wood-line) 78px 80px)}
+
+.hero{padding:0;display:grid}
+.hero .text{padding:26px 20px 28px}
+.hero h1{font-size:clamp(1.65rem,1.1rem + 2.5vw,2.7rem)}
+.hero h1 span{display:inline-block}
+.catch{margin-top:.6em;font-size:1.12rem;font-weight:800;color:var(--red);line-height:1.5;word-break:auto-phrase;text-wrap:balance}
+.sub{word-break:auto-phrase;margin-top:.35em;line-height:1.65}
+.hero .btn{margin-top:18px}
+.hero .wood{padding:24px 20px 32px;display:grid;place-items:center}
+.hero img{width:min(100%,460px);border-radius:22px;box-shadow:0 12px 24px rgb(59 35 20/.45)}
+
+.rules{background:var(--paper)}
+table{width:100%;max-width:760px;margin:28px 0 24px;border-collapse:collapse;line-height:1.5}
+th,td{padding:14px 10px 14px 0;text-align:left;border-bottom:2px solid var(--line)}
+thead th{font-size:.875rem;color:var(--soft);padding-block:6px}
+tbody th{font-size:1.1rem;font-weight:800;white-space:nowrap}
+
+.cards{list-style:none;padding:0;display:grid;gap:24px}
+.card{display:flex;flex-direction:column;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--wood-line)}
+.pic{aspect-ratio:4/3;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain}
+.pic.monster{background:#fff}
+.pic.oni{background:#2b1a14;padding:16px}
+.pic.mori img{object-fit:cover}
+.body{padding:18px 20px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
+.badge{background:var(--wood-deep);color:#fff;font-weight:800;font-size:.875rem;line-height:1.4;padding:5px 14px;border-radius:99px}
+.body p{line-height:1.7}
+.body .btn{align-self:stretch;margin-top:auto}
+.games h2{display:table;background:var(--cream);border-radius:14px;padding:.3em .8em}
+
+.why ol{list-style:none;counter-reset:n;padding:0;margin:36px 0;display:grid;gap:28px}
+.why li{counter-increment:n;display:grid;grid-template-columns:2.6rem 1fr}
+.why li::before{content:counter(n);font-weight:800;font-size:2rem;line-height:1;color:var(--red)}
+.why li p{margin-top:.4em}
+.close{font-weight:800;font-size:1.12rem;max-width:40em}
+
+.need{background:var(--paper)}
+.items{list-style:none;padding:0;margin-bottom:24px;display:grid;gap:10px}
+.items li{background:var(--cream);border-radius:14px;padding:16px 20px;font-weight:800;font-size:1.12rem;line-height:1.5}
+.items small{display:block;font-size:.9rem;font-weight:500;color:var(--soft)}
+
+.buy ul{margin:20px 0;padding-left:1.3em;max-width:44em}
+.buy li+li{margin-top:.4em}
+.buy li::marker{color:var(--red)}
+.note{color:var(--soft);font-size:.9rem}
+
+footer{background:var(--wood-deep);color:#fff4dc}
+footer .name{font-weight:800;font-size:1.3rem}
+footer ul{list-style:none;padding:0;margin:14px 0}
+footer a{display:inline-block;padding:9px 0;text-underline-offset:4px}
+footer :focus-visible{outline-color:#fff}
+
+@media(min-width:760px){
+  .hero{grid-template-columns:1.1fr 1fr;min-height:min(640px,86vh)}
+  .hero .text{align-self:center;padding:48px 40px 48px max(20px,calc((100vw - 1080px)/2))}
+  .hero .btn{display:inline-flex;margin-top:28px}
+  .hero .wood{padding:40px}
+  .catch{font-size:1.35rem}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .items{grid-template-columns:repeat(3,1fr)}
+  .why ol{grid-template-columns:1fr 1fr;gap:36px 48px}
+  .why li:last-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero">
+  <div class="text">
+    <h1><span>チンチロのゲーム集</span> <span>dicekids</span><span>（ダイスきっず）</span></h1>
+    <p class="catch">本物のサイコロで遊ぶ、チンチロのゲーム集</p>
+    <p class="sub">100均のサイコロ3個とお椀とスマホで、親子で遊べる無料ブラウザゲーム</p>
+    <a class="btn" href="#games">ゲーム一覧へ</a>
+  </div>
+  <div class="wood">
+    <img src="assets/hero.jpg" width="1028" height="1016" fetchpriority="high" alt="チンチロのサイコロ3個とお椀をスマホで読み取る画面">
+  </div>
+</section>
+
+<section class="rules" id="rules">
+  <h2>チンチロってなに？ ルールと役のきほん</h2>
+  <p class="lead">チンチロ（チンチロリン）は、サイコロ3個をお椀の中で振って、出た目の役で競う日本の伝統的なサイコロ遊びです。振るのは最大3回まで。役の強さ比べで勝負が決まります。</p>
+  <table>
+    <thead><tr><th scope="col">役</th><th scope="col">出る目</th><th scope="col">強さ</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ピンゾロ</th><td>1・1・1</td><td>いちばん強い役</td></tr>
+      <tr><th scope="row">アラシ</th><td>同じ目が3つ（ピンゾロ以外）</td><td>とても強い</td></tr>
+      <tr><th scope="row">シゴロ</th><td>4・5・6</td><td>強い役</td></tr>
+      <tr><th scope="row">目あり</th><td>同じ目が2つ＋残りの目</td><td>残りの目が大きいほど強い</td></tr>
+      <tr><th scope="row">ヒフミ</th><td>1・2・3</td><td>弱い役</td></tr>
+      <tr><th scope="row">目なし</th><td>役がない</td><td>もう一度振れる（3回まで）</td></tr>
+    </tbody>
+  </table>
+  <p class="lead">ルールはゲームごとに少しずつ違います。各ゲームのページで遊び方を説明しています。</p>
+</section>
+
+<section class="games wood" id="games">
+  <h2>チンチロのゲーム一覧</h2>
+  <ul class="cards">
+    <li class="card">
+      <div class="pic monster"><img src="assets/logo-chinchiro.png" width="900" height="900" loading="lazy" alt="チンチロモンスターのロゴ"></div>
+      <div class="body">
+        <span class="badge">2人対戦</span>
+        <h3>チンチロモンスター</h3>
+        <p>本物のサイコロでモンスターを召喚して戦う、2人対戦の運バトル。</p>
+        <a class="btn" href="https://goisnoun.github.io/dice-battle-v2/" aria-label="チンチロモンスターを遊ぶ">遊ぶ</a>
+      </div>
+    </li>
+    <li class="card">
+      <div class="pic oni"><img src="assets/logo-chirotaro.png" width="900" height="472" loading="lazy" alt="鬼すぎチロ太郎 〜共闘無理ゲー〜のロゴ"></div>
+      <div class="body">
+        <span class="badge">3人共闘・無理ゲー</span>
+        <h3>鬼すぎチロ太郎 〜共闘無理ゲー〜</h3>
+        <p>家来3人でサイコロを振って鬼に挑む共闘ゲーム。討伐確率は<span class="nb">約30%</span>・<span class="nb">約10%</span>・<span class="nb">約1%</span>。</p>
+        <a class="btn" href="https://goisnoun.github.io/chirotaro/" aria-label="鬼すぎチロ太郎を遊ぶ">遊ぶ</a>
+      </div>
+    </li>
+    <li class="card">
+      <div class="pic mori"><img src="assets/kv-mori.webp" width="1200" height="900" loading="lazy" alt="大きなスープ鍋を森のどうぶつたちが囲む、チンチロの森のメインビジュアル"></div>
+      <div class="body">
+        <span class="badge">みんなでチンチロ</span>
+        <h3>チンチロの森</h3>
+        <p>絵本「森のどうぶつとおいしいスープ」の世界で遊ぶ、みんなでワイワイのチンチロ。勝つたび木の実が増える。</p>
+        <a class="btn" href="https://goisnoun.github.io/chinchiro-mori/" aria-label="チンチロの森を遊ぶ">遊ぶ</a>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="why" id="why">
+  <h2>なぜ、デジタルで完結せず、本物のサイコロを使うのか</h2>
+  <p class="lead">スマホの中だけで完結するゲームなら、サイコロは画面の中で振れば十分です。でも dicekids のゲームは、わざわざ本物のサイコロとお椀を用意してもらいます。理由はシンプルで、そのほうが、みんなで遊ぶ時間がずっと楽しくなるからです。</p>
+  <ol>
+    <li><div><h3>全員の目が、サイコロと相手の顔を見るから</h3><p>画面の中のサイコロだと、つい自分の画面に見入ってしまいます。本物のサイコロがお椀の中で転がると、子どもも大人も、みんなの視線が同じ場所に集まります。「出るな、出るな」「やった！」の声も自然に上がります。</p></div></li>
+    <li><div><h3>いかさまが、できないから</h3><p>本物のサイコロは、誰にも細工ができません。強い役が出ても、弱い役が出ても、それは本当の運。だから負けても納得できるし、勝ったら心から喜べます。</p></div></li>
+    <li><div><h3>遊びながら、数と確率に触れられるから</h3><p>サイコロの目を数える、合計を考える、あと何が出れば勝てるか予想する。チンチロは、遊んでいるだけで自然に数や確率と触れ合う遊びです。</p></div></li>
+    <li><div><h3>誰でも、今日から入れるから</h3><p>必要なのは、同じ大きさのサイコロ3個とお椀、そしてスマホ1台。全部100均でそろいます。アプリのインストールもいりません。</p></div></li>
+    <li><div><h3>スマホは脇役、人間が主役だから</h3><p>dicekids では、スマホの仕事は「目を読むこと」と「盛り上げること」だけです。サイコロを振るのも、ドキドキするのも、喜ぶのも人間です。</p></div></li>
+  </ol>
+  <p class="close">サイコロ3個とお椀があれば、今日の食卓が遊び場になります。dicekids のチンチロで、親子の「もう一回！」をどうぞ。</p>
+</section>
+
+<section class="need" id="need">
+  <h2>遊ぶのに必要なもの</h2>
+  <ul class="items">
+    <li>サイコロ3個<small>同じ大きさ</small></li>
+    <li>お椀</li>
+    <li>スマホ<small>またはタブレット</small></li>
+  </ul>
+  <p class="lead">サイコロもお椀も、全部100均でそろいます。アプリのインストールは不要。ブラウザですぐ遊べて、無料です。</p>
+</section>
+
+<section class="buy" id="buy">
+  <h2>サイコロはどこで買える？</h2>
+  <p class="lead">100均（ダイソー／セリア／キャンドゥ）で買えます。売り場の目安は、おもちゃ・ゲーム売り場やパーティーグッズ売り場。お椀も同じ店でそろいます。</p>
+  <ul>
+    <li>同じ大きさのサイコロを3個そろえてください。</li>
+    <li>大きめのサイコロの方が、スマホで読み取りやすいです。</li>
+  </ul>
+  <p class="note">※店舗ごとの在庫は店によります。</p>
+</section>
+
+</main>
+
+<footer>
+  <p class="name">dicekids（ダイスきっず）</p>
+  <ul>
+    <li><a href="https://goisnoun.github.io/dice-battle-v2/">チンチロモンスター</a></li>
+    <li><a href="https://goisnoun.github.io/chirotaro/">鬼すぎチロ太郎 〜共闘無理ゲー〜</a></li>
+    <li><a href="https://goisnoun.github.io/chinchiro-mori/">チンチロの森</a></li>
+  </ul>
+  <p>運営：<a href="https://goisnoun.github.io/masked-fruit/">覆面フルーツカンパニー</a></p>
+</footer>
+</body>
+</html>

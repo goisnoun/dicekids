@@ -17,124 +17,214 @@
 <meta property="og:image:height" content="1016">
 <meta property="og:image:alt" content="チンチロのサイコロ3個とお椀をスマホで読み取る画面">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#24120a">
+<meta name="theme-color" content="#fff7ea">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
-:root{color-scheme:light;--cream:#fff4dc;--ink:#3b2314;--soft:#6b4a33;--dark:#24120a;--red:#c9281e;--line:#ead3ab;--gap:max(20px,calc((100% - 1120px)/2))}
+:root{color-scheme:light;--bg:#fff7ea;--navy:#0b2358;--orange:#f26200;--green:#23894a;--tan:#ffe9c7;--soft:#4c5a7d;--gap:max(16px,calc((100% - 1120px)/2));--sh:0 4px 16px rgb(120 80 20/.13)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#5d3216}
-body{margin:0;color:var(--ink);font:500 1rem/1.8 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;overflow-wrap:anywhere;
-  background:repeating-linear-gradient(0deg,transparent 0 117px,rgb(45 20 5/.13) 117px 119px,rgb(255 220 170/.05) 119px 120px),linear-gradient(170deg,#955a2c,#85491f 35%,#925528 65%,#663717)}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--navy);font:500 1rem/1.75 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;overflow-wrap:anywhere}
+img,svg{display:block;max-width:100%}
+.defs{position:absolute;width:0;height:0}
+.i{width:1.35em;height:1.35em;flex:none}
 h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{list-style:none;padding:0}
 p,li{text-wrap:pretty}
 .nb{white-space:nowrap}
-h1,h2,h3{font-weight:800;line-height:1.35;word-break:auto-phrase;text-wrap:balance}
-h2{color:var(--cream);font-size:clamp(1.55rem,1.2rem + 1.7vw,2.4rem);margin-bottom:.75em;text-shadow:0 2px 6px rgb(45 20 5/.5)}
-h3{font-size:1.2rem}
-section,footer{padding:clamp(40px,5vw,68px) var(--gap)}
-section{scroll-margin-top:8px}
+.o{color:var(--orange)}.g{color:var(--green)}
+h1,h2,h3{font-weight:800;line-height:1.35;word-break:auto-phrase}
+h3{font-size:1.15rem}
 a{color:inherit}
-:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
-.panel,.card,.why li,.items li{background:#fff;border-radius:28px;box-shadow:0 14px 30px rgb(45 20 5/.35)}
-.panel{padding:clamp(24px,4vw,48px)}
+section{padding:clamp(30px,4vw,52px) var(--gap);scroll-margin-top:4px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:8px}
+h2{display:flex;align-items:center;gap:12px;font-size:clamp(1.4rem,1.1rem + 1.6vw,2.1rem);margin-bottom:22px}
+h2 .i{width:1.7em;height:1.7em;color:var(--orange)}
+h2 span{padding-bottom:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C60 2 140 2 198 4 140 4 70 5 3 9Z' fill='%23ff6b00'/%3E%3C/svg%3E") bottom/100% 9px no-repeat}
+.panel,.card,.why li,.items li{background:#fffdf9;border-radius:20px;box-shadow:var(--sh)}
+.panel{padding:clamp(20px,4vw,44px)}
 
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 36px;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:1.1rem;text-decoration:none}
-.btn:hover{background:#a91e15}
+header{position:relative;z-index:5;display:flex;align-items:center;gap:12px;padding:14px var(--gap) 0}
+header .logo{margin-right:auto}
+header .logo img{width:clamp(140px,38vw,230px);height:auto}
+.how{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--tan);font-weight:800;font-size:.9rem;text-decoration:none;white-space:nowrap}
+summary{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{width:28px;height:28px}
+.menu{position:absolute;right:var(--gap);top:100%;width:260px;padding:8px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgb(11 35 88/.22)}
+.menu a{display:block;padding:11px 14px;border-radius:10px;font-weight:800;text-decoration:none}
+.menu a:hover{background:var(--tan)}
 
-.hero{position:relative;isolation:isolate;overflow:hidden;padding:0;background:var(--dark);color:#fff;min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;flex-direction:column;justify-content:space-between}
-.photo{position:absolute;z-index:-1;inset:0 0 auto;height:55%;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
-.photo img{position:absolute;left:-3%;top:-14%;width:106%;max-width:none;height:120%;object-fit:cover;object-position:46% 40%}
-.logo{padding:16px 20px;font-weight:800;font-size:1.3rem;line-height:1.4;text-shadow:0 1px 8px #000}
-.text{padding:min(62vw,36svh) 20px 26px}
-.hero h1{font-size:1rem;color:#ffd99a;text-shadow:0 1px 8px #000}
-.headline{margin-top:.25em;font-weight:800;font-size:clamp(1.9rem,8.4vw,2.6rem);line-height:1.3;word-break:auto-phrase;text-shadow:0 2px 14px #000}
-.headline span{display:inline-block}
-.sub{margin-top:.7em;line-height:1.65;word-break:auto-phrase}
-.hero .btn{margin-top:18px}
+.hero{position:relative;padding-top:20px;padding-bottom:0}
+.blob{position:absolute;z-index:-1;right:0;top:8px;width:min(27%,330px);color:#ffe7b8}
+.fly{position:absolute;z-index:-1;right:12px;top:-6px;width:clamp(72px,19vw,150px)}
+h1{font-size:clamp(1.3rem,7.35vw,3rem);line-height:1.4}
+h1>span{display:block;white-space:nowrap}
+.u{text-decoration:underline;text-decoration-color:#ff6b00;text-decoration-thickness:.07em;text-underline-offset:.2em}
+.u.g{color:inherit;text-decoration-color:#2fa35b;text-decoration-thickness:.15em}
+.sub{margin-top:8px;font-weight:800;font-size:clamp(.93rem,3.9vw,1.25rem);line-height:1.7;word-break:auto-phrase}
+.chips{margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:12px;background:#fffdf9;box-shadow:var(--sh);font-weight:800;font-size:.84rem;line-height:1.5}
+.scene{position:relative;overflow:hidden;border-radius:20px 20px 0 0}
+.scene>img{width:100%;height:auto}
+.scene .wave{position:absolute;left:0;bottom:-1px;width:100%;height:9%;color:var(--bg)}
+.tag{position:absolute;display:flex;align-items:center;gap:.6em;background:#fffaf0;border-radius:12px;font-weight:800;line-height:1.4;font-size:clamp(.72rem,1.75vw,1.1rem);padding:.45em .8em}
+.tag.a{left:1.6%;bottom:10%;min-width:30.4%;min-height:18.8%}
+.tag.a .i{width:2.4em;height:2.4em;color:var(--green)}
+.tag.b{right:1.2%;bottom:9.2%;min-width:25.4%;min-height:11.2%;justify-content:center}
 
-.pills{padding:18px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.pills a{display:flex;align-items:center;min-height:46px;padding:6px 20px;border-radius:99px;background:#fff;font-weight:800;line-height:1.3;text-decoration:none;box-shadow:0 5px 14px rgb(45 20 5/.35)}
-.pills a:hover{background:var(--cream)}
-
-table{width:100%;margin:24px 0;border-collapse:collapse;line-height:1.5}
-th,td{padding:14px 10px 14px 0;text-align:left;border-bottom:2px solid var(--line);word-break:auto-phrase}
-thead th{font-size:.875rem;color:var(--soft);padding-block:6px}
-tbody th{font-size:1.1rem;font-weight:800;white-space:nowrap}
-
-.cards{display:grid;gap:24px}
-.card{display:flex;flex-direction:column;overflow:hidden}
-.pic{aspect-ratio:4/3;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden}
+.games{padding-top:18px}
+.cards{display:grid;gap:14px}
+.card{display:grid;grid-template-columns:36% 1fr;gap:12px 14px;padding:10px;align-items:center}
+.pic{aspect-ratio:1;border-radius:14px;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 .pic img{width:100%;height:100%;object-fit:contain}
-.pic.oni{background:#2b1a14;padding:16px}
-.pic.mori img{object-fit:cover}
-.body{padding:18px 22px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
-.badge{background:#5a3219;color:#fff;font-weight:800;font-size:.875rem;line-height:1.4;padding:5px 14px;border-radius:99px}
-.body p{line-height:1.7}
-.body .btn{align-self:stretch;margin-top:auto}
+.pic.monster{background:#ffe3b5}
+.pic.oni{background:#2b1a14;padding:6px}
+.pic.mori{aspect-ratio:4/3}.pic.mori img{object-fit:cover}
+.body{padding-right:4px}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--c);color:#fff;font-weight:800;font-size:.8rem;line-height:1.4;padding:3px 11px;border-radius:99px}
+.card h3{margin:5px 0 3px}
+.card p{font-size:.9rem;line-height:1.6}
+.btn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:14px;background:var(--c);color:#fff;font-weight:800;font-size:1.2rem;text-decoration:none}
+.btn:hover{filter:brightness(.92)}
+.btn .i{color:var(--c)}
+.ready{margin-top:16px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--tan);text-decoration:none;line-height:1.55}
+.ready>.i:first-child{width:52px;height:52px}
+.ready b{display:block;font-weight:800;font-size:1.08rem}
+.ready span{flex:1;font-size:.9rem}
 
-.why .lead,.why .close{color:#fff;max-width:46em}
-.why ol{counter-reset:n;margin:28px 0;display:grid;gap:18px}
-.why li{counter-increment:n;padding:24px;display:grid;grid-template-columns:2.6rem 1fr}
-.why li::before{content:counter(n);font-weight:800;font-size:2rem;line-height:1;color:var(--red)}
+table{width:100%;margin:20px 0;border-collapse:collapse;line-height:1.5}
+th,td{padding:13px 8px 13px 0;text-align:left;border-bottom:2px solid var(--tan);word-break:auto-phrase}
+thead th{font-size:.875rem;color:var(--soft);padding-block:6px}
+tbody th{font-size:1.05rem;font-weight:800;white-space:nowrap}
+.lead{max-width:48em}
+.why ol{counter-reset:n;margin:24px 0;display:grid;gap:14px}
+.why li{counter-increment:n;padding:22px 20px;display:grid;grid-template-columns:2.8rem 1fr}
+.why li::before{content:counter(n);font-weight:800;font-size:2rem;line-height:1;color:var(--orange)}
+.why li:nth-child(even)::before{color:var(--green)}
 .why li p{margin-top:.4em}
-.why .close{font-weight:800;font-size:1.15rem}
-
-.items{display:grid;gap:14px;margin-bottom:22px}
-.items li{padding:20px 26px;font-weight:800;font-size:1.2rem;line-height:1.5}
+.close{font-weight:800;font-size:1.12rem;max-width:44em}
+.items{display:grid;gap:12px;margin-bottom:20px}
+.items li{padding:18px 24px;font-weight:800;font-size:1.15rem;line-height:1.5}
 .items small{display:block;font-size:.9rem;font-weight:500;color:var(--soft)}
-.need .lead{color:#fff;max-width:46em}
-
-.buy ul{list-style:disc;margin:18px 0;padding-left:1.3em}
-.buy li::marker{color:var(--red)}
+.buy ul{list-style:disc;margin:16px 0;padding-left:1.3em}
+.buy li::marker{color:var(--orange)}
 .note{color:var(--soft);font-size:.9rem}
 
-footer{background:var(--dark);color:var(--cream);margin-top:28px}
-footer .name{font-weight:800;font-size:1.3rem}
-footer ul{margin:14px 0}
+footer{margin-top:20px;padding:34px var(--gap) 40px;background:var(--navy);color:#fff;border-radius:28px 28px 0 0}
+footer img{width:190px;height:auto}
+footer ul{margin:16px 0 10px}
 footer a{display:inline-block;padding:9px 0;text-underline-offset:4px}
+footer :focus-visible{outline-color:#fff}
 
+@media(max-width:359px){.tag{font-size:.58rem}.card h3{font-size:1rem}.badge{font-size:.75rem;padding-inline:8px}}
 @media(min-width:760px){
-  .photo{inset:0 0 0 auto;width:66%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
-  .hero{min-height:max(500px,calc(100vh - 84px));justify-content:flex-start}
-  .logo{padding:26px var(--gap);font-size:1.7rem}
-  .text{margin-block:auto;padding:16px 0 72px;margin-left:var(--gap);width:min(40%,620px)}
-  .headline{font-size:clamp(2.3rem,4.6vw,4rem)}
-  .hero h1{font-size:1.1rem}
-  .hero .btn{display:inline-flex;margin-top:28px}
-  .cards,.items{grid-template-columns:repeat(3,1fr)}
-  .why ol{grid-template-columns:repeat(2,1fr)}
-  .why li:last-child{grid-column:1/-1}
+  .card{grid-template-columns:30% 1fr;grid-template-rows:1fr auto;gap:12px 28px;padding:14px}
+  .pic,.pic.mori{grid-row:1/3;aspect-ratio:16/10}
+  .body{align-self:end;padding-right:16px}
+  .btn{grid-column:2;margin-right:16px;align-self:start}
+  .card h3{font-size:1.5rem}.card p{font-size:1rem}
+  .items{grid-template-columns:repeat(3,1fr)}
+  .why ol{grid-template-columns:repeat(2,1fr)}.why li:last-child{grid-column:1/-1}
+  .chips li{font-size:1rem;padding:9px 18px}
+  .scene{border-radius:32px 32px 0 0}
+  footer ul{display:flex;flex-wrap:wrap;gap:4px 32px}
+}
+@media(min-width:1020px){
+  .hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:36px;align-items:center;padding-top:36px}
+  h1{font-size:2.55rem}
+  .sub{font-size:1.08rem}
+  .chips li{font-size:.86rem;padding:8px 12px}
+  .tag{font-size:.86rem}
+  .blob{display:none}
+  .fly{right:52%;top:10px;width:120px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg class="defs" aria-hidden="true">
+<symbol id="die" viewBox="6 2 88 96"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="var(--die,#fff)" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M12 28 50 48 88 28M50 48V92" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g fill="currentColor"><g transform="matrix(38 20 -38 20 50 8)"><circle cx="0.25" cy="0.25" r=".092"/><circle cx="0.75" cy="0.25" r=".092"/><circle cx="0.5" cy="0.5" r=".092"/><circle cx="0.25" cy="0.75" r=".092"/><circle cx="0.75" cy="0.75" r=".092"/></g><g transform="matrix(38 20 0 44 12 28)"><circle cx="0.27" cy="0.27" r=".092"/><circle cx="0.73" cy="0.27" r=".092"/><circle cx="0.27" cy="0.73" r=".092"/><circle cx="0.73" cy="0.73" r=".092"/></g><g transform="matrix(38 -20 0 44 50 48)"><circle cx="0.28" cy="0.22" r=".092"/><circle cx="0.28" cy="0.5" r=".092"/><circle cx="0.28" cy="0.78" r=".092"/><circle cx="0.72" cy="0.22" r=".092"/><circle cx="0.72" cy="0.5" r=".092"/><circle cx="0.72" cy="0.78" r=".092"/></g></g></symbol>
+<symbol id="people" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="8.5" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 20c0-9 15-9 15 0ZM17.6 20c0-3-1-5-2.6-6.300 4-1.200 8 1 8 6.300Z"/></g></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.500 20 5.500V12c0 5-4 8-8 9.500C8 20 4 17 4 12V5.500ZM8.200 12l2.800 2.800 5-5.300" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.500c5.500 0 9.500 3.500 9.500 8s-4 8-9.500 8c-1.500 0-3-.3-4.200-.8L3 20.500l1.300-4C3.200 15 2.500 13.400 2.500 11.500c0-4.500 4-8 9.500-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="currentColor"><circle cx="8" cy="11.500" r="1.300"/><circle cx="12" cy="11.500" r="1.300"/><circle cx="16" cy="11.500" r="1.300"/></g></symbol>
+<symbol id="go" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M7 12h9.500M12.500 7.500 17 12l-4.500 4.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header>
+  <a class="logo" href="./"><img src="assets/logo.svg" width="415" height="116" alt="dicekids（ダイスきっず）"></a>
+  <a class="how" href="#rules"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>あそび方</a>
+  <details id="menu">
+    <summary aria-label="メニュー"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 6h22M3 14h22M3 22h22" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></summary>
+    <nav class="menu" aria-label="ページ内リンク">
+      <a href="#games">ゲーム一覧</a>
+      <a href="#rules">あそび方</a>
+      <a href="#why">本物のサイコロを使う理由</a>
+      <a href="#need">必要なもの</a>
+      <a href="#buy">買える場所</a>
+    </nav>
+  </details>
+</header>
 <main>
 
 <section class="hero">
-  <div class="photo"><img src="assets/hero.jpg" width="1028" height="1016" fetchpriority="high" alt="チンチロのサイコロ3個とお椀をスマホで読み取る画面"></div>
-  <p class="logo">dicekids（ダイスきっず）</p>
+  <svg class="blob" viewBox="0 0 280 330" aria-hidden="true"><path d="M130 0C220-5 285 70 280 160 276 240 235 325 150 328 60 330 0 240 0 160 0 80 50 5 130 0Z" fill="currentColor"/></svg>
+  <svg class="fly" viewBox="0 0 200 90" aria-hidden="true"><path d="M6 46C40 8 90 2 130 28" fill="none" stroke="#0b2358" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 13"/><g color="#0b2358" transform="rotate(14 165 55)"><use href="#die" x="135" y="24" width="60" height="62"/></g></svg>
   <div class="text">
-    <h1>チンチロのゲーム集 dicekids（ダイスきっず）</h1>
-    <p class="headline"><span>本物のサイコロと</span><span>スマホで遊ぶ、</span><span>チンチロゲーム集</span></p>
-    <p class="sub">100均のサイコロ3個とお椀とスマホで、親子で遊べる無料ブラウザゲーム</p>
-    <a class="btn" href="#games">ゲーム一覧へ</a>
+    <h1><span>本物のサイコロで</span><span><span class="o u">遊ぶ</span>、<span class="o">チンチロ</span>のゲーム集</span></h1>
+    <p class="sub"><span class="g u">おうち</span>のサイコロとスマホで、いっしょに盛り上がろう！</p>
+    <ul class="chips">
+      <li><svg class="i" aria-hidden="true"><use href="#die"/></svg>本物のサイコロを使う</li>
+      <li><span class="o"><svg class="i" aria-hidden="true"><use href="#people"/></svg></span>親子で対戦・共闘</li>
+      <li><span class="g"><svg class="i" aria-hidden="true"><use href="#shield"/></svg></span>小学生にやさしい</li>
+    </ul>
+  </div>
+  <div class="scene">
+    <img src="assets/hero-scene.webp" width="1600" height="836" fetchpriority="high" alt="チンチロのサイコロ3個とお椀をスマホで読み取る画面">
+    <svg class="wave" viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C200-14 420 34 640 34 800 34 900 14 1000 2V50H0Z" fill="currentColor"/></svg>
+    <p class="tag a"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>サイコロを入れて、<br>スマホで<span class="o">スキャン！</span></span></p>
+    <p class="tag b"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>3つのサイコロで判定</span></p>
   </div>
 </section>
 
-<nav class="pills" aria-label="ページ内リンク">
-  <a href="#rules">遊び方</a>
-  <a href="#games">ゲーム一覧</a>
-  <a href="#need">必要なもの</a>
-  <a href="#buy">買える場所</a>
-</nav>
+<section class="games" id="games">
+  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>チンチロのゲーム一覧</span></h2>
+  <ul class="cards">
+    <li class="card" style="--c:var(--orange)">
+      <div class="pic monster"><img src="assets/logo-chinchiro.png" width="900" height="900" loading="lazy" alt="チンチロモンスターのロゴ"></div>
+      <div class="body">
+        <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>2人対戦</span>
+        <h3><span class="o">チンチロ</span>モンスター</h3>
+        <p>本物のサイコロでモンスターを召喚して戦う、2人対戦の運バトル。</p>
+      </div>
+      <a class="btn" href="https://goisnoun.github.io/dice-battle-v2/" aria-label="チンチロモンスターであそぶ">あそぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+    </li>
+    <li class="card" style="--c:var(--green)">
+      <div class="pic oni"><img src="assets/logo-chirotaro.png" width="900" height="472" loading="lazy" alt="鬼すぎチロ太郎 〜共闘無理ゲー〜のロゴ"></div>
+      <div class="body">
+        <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>3人共闘・無理ゲー</span>
+        <h3><span class="g">鬼すぎ</span>チロ太郎 <span class="nb">〜共闘無理ゲー〜</span></h3>
+        <p>家来3人でサイコロを振って鬼に挑む共闘ゲーム。討伐確率は<span class="nb">約30%</span>・<span class="nb">約10%</span>・<span class="nb">約1%</span>。</p>
+      </div>
+      <a class="btn" href="https://goisnoun.github.io/chirotaro/" aria-label="鬼すぎチロ太郎であそぶ">あそぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+    </li>
+    <li class="card" style="--c:var(--navy)">
+      <div class="pic mori"><img src="assets/kv-mori.webp" width="1200" height="900" loading="lazy" alt="大きなスープ鍋を森のどうぶつたちが囲む、チンチロの森のメインビジュアル"></div>
+      <div class="body">
+        <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>みんなでチンチロ</span>
+        <h3>チンチロの森</h3>
+        <p>絵本「森のどうぶつとおいしいスープ」の世界で遊ぶ、みんなでワイワイのチンチロ。勝つたび木の実が増える。</p>
+      </div>
+      <a class="btn" href="https://goisnoun.github.io/chinchiro-mori/" aria-label="チンチロの森であそぶ">あそぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+    </li>
+  </ul>
+  <a class="ready" href="#need"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span><b>サイコロは3つ用意してね</b>100均のサイコロ3個とお椀とスマホで、親子で遊べる無料ブラウザゲーム</span><svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+</section>
 
 <section class="rules" id="rules">
-  <h2>チンチロってなに？ ルールと役のきほん</h2>
+  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>チンチロってなに？ ルールと役のきほん</span></h2>
   <div class="panel">
   <p class="lead">チンチロ（チンチロリン）は、サイコロ3個をお椀の中で振って、出た目の役で競う日本の伝統的なサイコロ遊びです。振るのは最大3回まで。役の強さ比べで勝負が決まります。</p>
   <table>
@@ -152,41 +242,8 @@ footer a{display:inline-block;padding:9px 0;text-underline-offset:4px}
   </div>
 </section>
 
-<section class="games" id="games">
-  <h2>チンチロのゲーム一覧</h2>
-  <ul class="cards">
-    <li class="card">
-      <div class="pic monster"><img src="assets/logo-chinchiro.png" width="900" height="900" loading="lazy" alt="チンチロモンスターのロゴ"></div>
-      <div class="body">
-        <span class="badge">2人対戦</span>
-        <h3>チンチロモンスター</h3>
-        <p>本物のサイコロでモンスターを召喚して戦う、2人対戦の運バトル。</p>
-        <a class="btn" href="https://goisnoun.github.io/dice-battle-v2/" aria-label="チンチロモンスターを遊ぶ">遊ぶ</a>
-      </div>
-    </li>
-    <li class="card">
-      <div class="pic oni"><img src="assets/logo-chirotaro.png" width="900" height="472" loading="lazy" alt="鬼すぎチロ太郎 〜共闘無理ゲー〜のロゴ"></div>
-      <div class="body">
-        <span class="badge">3人共闘・無理ゲー</span>
-        <h3>鬼すぎチロ太郎 〜共闘無理ゲー〜</h3>
-        <p>家来3人でサイコロを振って鬼に挑む共闘ゲーム。討伐確率は<span class="nb">約30%</span>・<span class="nb">約10%</span>・<span class="nb">約1%</span>。</p>
-        <a class="btn" href="https://goisnoun.github.io/chirotaro/" aria-label="鬼すぎチロ太郎を遊ぶ">遊ぶ</a>
-      </div>
-    </li>
-    <li class="card">
-      <div class="pic mori"><img src="assets/kv-mori.webp" width="1200" height="900" loading="lazy" alt="大きなスープ鍋を森のどうぶつたちが囲む、チンチロの森のメインビジュアル"></div>
-      <div class="body">
-        <span class="badge">みんなでチンチロ</span>
-        <h3>チンチロの森</h3>
-        <p>絵本「森のどうぶつとおいしいスープ」の世界で遊ぶ、みんなでワイワイのチンチロ。勝つたび木の実が増える。</p>
-        <a class="btn" href="https://goisnoun.github.io/chinchiro-mori/" aria-label="チンチロの森を遊ぶ">遊ぶ</a>
-      </div>
-    </li>
-  </ul>
-</section>
-
 <section class="why" id="why">
-  <h2>なぜ、デジタルで完結せず、本物のサイコロを使うのか</h2>
+  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>なぜ、デジタルで完結せず、本物のサイコロを使うのか</span></h2>
   <p class="lead">スマホの中だけで完結するゲームなら、サイコロは画面の中で振れば十分です。でも dicekids のゲームは、わざわざ本物のサイコロとお椀を用意してもらいます。理由はシンプルで、そのほうが、みんなで遊ぶ時間がずっと楽しくなるからです。</p>
   <ol>
     <li><div><h3>全員の目が、サイコロと相手の顔を見るから</h3><p>画面の中のサイコロだと、つい自分の画面に見入ってしまいます。本物のサイコロがお椀の中で転がると、子どもも大人も、みんなの視線が同じ場所に集まります。「出るな、出るな」「やった！」の声も自然に上がります。</p></div></li>
@@ -199,7 +256,7 @@ footer a{display:inline-block;padding:9px 0;text-underline-offset:4px}
 </section>
 
 <section class="need" id="need">
-  <h2>遊ぶのに必要なもの</h2>
+  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>遊ぶのに必要なもの</span></h2>
   <ul class="items">
     <li>サイコロ3個<small>同じ大きさ</small></li>
     <li>お椀</li>
@@ -209,7 +266,7 @@ footer a{display:inline-block;padding:9px 0;text-underline-offset:4px}
 </section>
 
 <section class="buy" id="buy">
-  <h2>サイコロはどこで買える？</h2>
+  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>サイコロはどこで買える？</span></h2>
   <div class="panel">
   <p class="lead">100均（ダイソー／セリア／キャンドゥ）で買えます。売り場の目安は、おもちゃ・ゲーム売り場やパーティーグッズ売り場。お椀も同じ店でそろいます。</p>
   <ul>
@@ -223,7 +280,7 @@ footer a{display:inline-block;padding:9px 0;text-underline-offset:4px}
 </main>
 
 <footer>
-  <p class="name">dicekids（ダイスきっず）</p>
+  <img src="assets/logo-white.svg" width="415" height="116" loading="lazy" alt="dicekids（ダイスきっず）">
   <ul>
     <li><a href="https://goisnoun.github.io/dice-battle-v2/">チンチロモンスター</a></li>
     <li><a href="https://goisnoun.github.io/chirotaro/">鬼すぎチロ太郎 〜共闘無理ゲー〜</a></li>
@@ -231,5 +288,12 @@ footer a{display:inline-block;padding:9px 0;text-underline-offset:4px}
   </ul>
   <p>運営：<a href="https://goisnoun.github.io/masked-fruit/">覆面フルーツカンパニー</a></p>
 </footer>
+<script>
+{
+  const menu=document.getElementById('menu');
+  document.addEventListener('click',e=>{if(!menu.querySelector('summary').contains(e.target))menu.open=false});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+}
+</script>
 </body>
 </html>

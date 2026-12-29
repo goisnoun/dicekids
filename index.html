@@ -107,7 +107,8 @@ tbody th{font-size:1.05rem;font-weight:800;white-space:nowrap}
 .why li p{margin-top:.4em}
 .close{font-weight:800;font-size:1.12rem;max-width:44em}
 .items{display:grid;gap:12px;margin-bottom:20px}
-.items li{padding:18px 24px;font-weight:800;font-size:1.15rem;line-height:1.5}
+.art{width:96px;height:auto;flex:none}
+.items li{display:flex;align-items:center;gap:18px;padding:16px 20px;font-weight:800;font-size:1.15rem;line-height:1.5}
 .items small{display:block;font-size:.9rem;font-weight:500;color:var(--soft)}
 .buy ul{list-style:disc;margin:16px 0;padding-left:1.3em}
 .buy li::marker{color:var(--orange)}
@@ -182,7 +183,7 @@ footer :focus-visible{outline-color:#fff}
     </ul>
   </div>
   <div class="scene">
-    <img src="assets/hero-scene.webp" width="1600" height="836" fetchpriority="high" alt="チンチロのサイコロ3個とお椀をスマホで読み取る画面">
+    <img src="assets/hero-scene.webp?v=2" width="1600" height="836" fetchpriority="high" alt="チンチロのサイコロ3個とお椀をスマホで読み取る画面">
     <svg class="wave" viewBox="0 0 1000 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C200-14 420 34 640 34 800 34 900 14 1000 2V50H0Z" fill="currentColor"/></svg>
     <p class="tag a"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>サイコロを入れて、<br>スマホで<span class="o">スキャン！</span></span></p>
     <p class="tag b"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>3つのサイコロで判定</span></p>
@@ -258,9 +259,9 @@ footer :focus-visible{outline-color:#fff}
 <section class="need" id="need">
   <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>遊ぶのに必要なもの</span></h2>
   <ul class="items">
-    <li>サイコロ3個<small>同じ大きさ</small></li>
-    <li>お椀</li>
-    <li>スマホ<small>またはタブレット</small></li>
+    <li><svg class="art" viewBox="0 0 110 100" aria-hidden="true"><g transform="translate(29 -2) scale(.5)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.5" cy="0.5" r=".17"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.25" cy="0.25" r="0.1"/><circle cx="0.5" cy="0.5" r="0.1"/><circle cx="0.75" cy="0.75" r="0.1"/></g></g><g transform="translate(4 40) scale(.55)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#0b2358"><circle cx="0.27" cy="0.27" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.73" r="0.1"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.5" cy="0.5" r="0.17"/></g></g><g transform="translate(50 40) scale(.55)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#e02b20"><circle cx="0.5" cy="0.5" r="0.17"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.25" cy="0.25" r="0.1"/><circle cx="0.5" cy="0.5" r="0.1"/><circle cx="0.75" cy="0.75" r="0.1"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g></g></svg><div>サイコロ3個<small>同じ大きさ</small></div></li>
+    <li><svg class="art" viewBox="0 0 110 100" aria-hidden="true"><path d="M8 38C10 72 30 88 55 88S100 72 102 38Z" fill="#ff8a33"/><path d="M70 86C90 78 101 62 102 38H88C88 60 82 76 70 86Z" fill="#e56a10"/><path d="M38 86h34l-3 9H41Z" fill="#e56a10" stroke="#0b2358" stroke-width="3.500" stroke-linejoin="round"/><path d="M8 38C10 72 30 88 55 88S100 72 102 38" fill="none" stroke="#0b2358" stroke-width="3.500"/><ellipse cx="55" cy="38" rx="47" ry="15" fill="#ffe9c7" stroke="#0b2358" stroke-width="3.500"/></svg><div>お椀</div></li>
+    <li><svg class="art" viewBox="0 0 110 100" aria-hidden="true"><rect x="28" y="4" width="54" height="92" rx="10" fill="#0b2358"/><rect x="33" y="13" width="44" height="72" rx="4" fill="#fff7ea"/><path d="M38 33v-9h9M63 24h9v9M72 65v9h-9M47 74h-9v-9" fill="none" stroke="#2fa35b" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(37.500 31) scale(.35)"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="#fff"/><path d="M50 48 88 28V72L50 92Z" fill="#ffe9c7"/><path d="M50 8 88 28V72L50 92 12 72V28ZM12 28 50 48 88 28M50 48V92" fill="none" stroke="#0b2358" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(38 20 -38 20 50 8)" fill="#e02b20"><circle cx="0.5" cy="0.5" r="0.17"/></g><g transform="matrix(38 20 0 44 12 28)" fill="#0b2358"><circle cx="0.25" cy="0.25" r="0.1"/><circle cx="0.5" cy="0.5" r="0.1"/><circle cx="0.75" cy="0.75" r="0.1"/></g><g transform="matrix(38 -20 0 44 50 48)" fill="#0b2358"><circle cx="0.27" cy="0.73" r="0.1"/><circle cx="0.73" cy="0.27" r="0.1"/></g></g><circle cx="55" cy="90.500" r="2.500" fill="#fff7ea"/></svg><div>スマホ<small>またはタブレット</small></div></li>
   </ul>
   <p class="lead">サイコロもお椀も、全部100均でそろいます。アプリのインストールは不要。ブラウザですぐ遊べて、無料です。</p>
 </section>

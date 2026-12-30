@@ -100,7 +100,7 @@ html:has(dialog[open]){overflow:hidden}
 dialog{width:min(92vw,400px);max-height:94vh;padding:28px 28px 22px;border:0;border-radius:24px;background:#fffdf9;color:var(--navy);text-align:center}
 dialog::backdrop{background:rgb(11 35 88/.6)}
 dialog h2{display:block;margin:0 40px 4px;font-size:1.35rem}
-dialog img{width:220px;height:220px;margin:12px auto;border-radius:12px}
+dialog img{width:min(270px,48vh);height:auto;margin:12px auto;border-radius:12px}
 dialog a{display:inline-block;margin-top:8px;padding:9px;font-size:.9rem;color:var(--soft);text-underline-offset:4px}
 dialog button{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--tan);color:var(--navy);cursor:pointer}
 dialog button svg{width:20px;height:20px}
@@ -140,6 +140,8 @@ tbody th{font-size:1.05rem;font-weight:800;white-space:nowrap}
 .items small{display:block;font-size:.9rem;font-weight:500;color:var(--soft)}
 .buy ul{list-style:disc;margin:16px 0;padding-left:1.3em}
 .buy li::marker{color:var(--orange)}
+.warn{display:flex;align-items:center;gap:12px;width:fit-content;margin:0 0 16px;padding:10px 16px 10px 10px;border-radius:14px;background:var(--tan);font-weight:800;line-height:1.5}
+.warn b{flex:none;padding:2px 10px;border-radius:8px;background:#c62d1f;color:#fff;font-weight:800;font-size:.9rem}
 .shop{display:grid;gap:22px}
 figure{margin:0;width:100%;max-width:200px;justify-self:center}
 figure img{width:100%;height:auto;border-radius:16px}
@@ -227,7 +229,7 @@ footer :focus-visible{outline-color:#fff}
         <h3>チンチロの<wbr>森</h3>
         <p>チンチロを<wbr>かわいく<wbr>遊ぶ、<wbr>初めて<wbr>やる方に<wbr>おすすめ。<wbr>安心<wbr>ガイドあり</p>
       </div>
-      <a class="btn" data-qr="assets/qr-mori.svg" data-name="チンチロの森" href="https://goisnoun.github.io/chinchiro-mori/" aria-label="チンチロの森であそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+      <a class="btn" data-qr="assets/qr-mori.svg?v=2" data-name="チンチロの森" href="https://goisnoun.github.io/chinchiro-mori/" aria-label="チンチロの森であそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
     </li>
     <li class="card" style="--c:var(--orange)">
       <div class="pic monster"><img src="assets/logo-chinchiro.png" width="900" height="900" loading="lazy" alt="チンチロモンスターのロゴ"></div>
@@ -236,7 +238,7 @@ footer :focus-visible{outline-color:#fff}
         <h3><span class="o">チンチロ</span>モンスター</h3>
         <p>チンチロの<wbr>役が<wbr>決まると<wbr>モンスターを<wbr>召喚！<wbr>相手の<wbr>体力を<wbr>どちらが<wbr>先に<wbr>0に<wbr>できるか<wbr>競う<wbr>ゲーム</p>
       </div>
-      <a class="btn" data-qr="assets/qr-monster.svg" data-name="チンチロモンスター" href="https://goisnoun.github.io/dice-battle-v2/" aria-label="チンチロモンスターであそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+      <a class="btn" data-qr="assets/qr-monster.svg?v=2" data-name="チンチロモンスター" href="https://goisnoun.github.io/dice-battle-v2/" aria-label="チンチロモンスターであそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
     </li>
     <li class="card" style="--c:var(--green)">
       <div class="pic oni"><img src="assets/logo-chirotaro.png" width="900" height="472" loading="lazy" alt="鬼すぎチロ太郎 〜共闘無理ゲー〜のロゴ"></div>
@@ -245,7 +247,7 @@ footer :focus-visible{outline-color:#fff}
         <h3><span class="g">鬼すぎ</span>チロ太郎 <span class="nb">〜共闘無理ゲー〜</span></h3>
         <p>3人で<wbr>チンチロの<wbr>役や<wbr>出目を<wbr>繋いで、<wbr>理不尽に<wbr>強力な<wbr>ボスを<wbr>倒す<wbr>共闘ゲーム</p>
       </div>
-      <a class="btn" data-qr="assets/qr-chirotaro.svg" data-name="鬼すぎチロ太郎" href="https://goisnoun.github.io/chirotaro/" aria-label="鬼すぎチロ太郎であそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+      <a class="btn" data-qr="assets/qr-chirotaro.svg?v=2" data-name="鬼すぎチロ太郎" href="https://goisnoun.github.io/chirotaro/" aria-label="鬼すぎチロ太郎であそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
     </li>
   </ul>
   <a class="ready" href="#need"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span><b>サイコロは<wbr>3つ用意してね</b>100均の<wbr>サイコロ3個とお椀と<wbr>スマホで、<wbr>親子で<wbr>遊べる<wbr>無料ブラウザゲーム</span><svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
@@ -328,14 +330,15 @@ footer :focus-visible{outline-color:#fff}
 </section>
 
 <section class="buy" id="buy">
-  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>サイコロは<wbr>どこで<wbr>買える？</span></h2>
+  <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>白い<wbr>サイコロは<wbr>どこで<wbr>買える？</span></h2>
   <div class="panel shop">
   <div>
   <p class="lead">100均<wbr>（ダイソー／セリア／キャンドゥ）&#8288;で<wbr>買えます。<wbr>売り場の<wbr>目安は、<wbr>おもちゃ・<wbr>ゲーム売り場や<wbr>パーティーグッズ売り場。<wbr>お椀も<wbr>同じ店で<wbr>そろいます。</p>
   <ul>
-    <li>同じ<wbr>大きさの<wbr>サイコロを<wbr>3個そろえてください。</li>
+    <li>同じ<wbr>大きさの<wbr>白い<wbr>サイコロを<wbr>3個そろえてください。</li>
     <li>大きめの<wbr>サイコロの<wbr>方が、<wbr>スマホで<wbr>読み取りやすいです。</li>
   </ul>
+  <p class="warn"><b>注意</b><span>カラーの<wbr>サイコロは<wbr>認識しません。</span></p>
   <p class="note">※店舗ごとの<wbr>在庫は<wbr>店に<wbr>よります。</p>
   </div>
   <figure><img src="assets/dice-package.webp" width="616" height="650" loading="lazy" alt="袋に入った4個入りのサイコロ"><figcaption>実際に<wbr>買った<wbr>サイコロ<wbr>（4個入り）</figcaption></figure>
@@ -357,7 +360,7 @@ footer :focus-visible{outline-color:#fff}
   <form method="dialog"><button aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></form>
   <h2 id="qr-name"></h2>
   <p>スマホの<wbr>カメラで<wbr>読み取って<wbr>あそんでね</p>
-  <img width="220" height="220" alt="">
+  <img width="270" height="270" alt="">
   <a>この<wbr>パソコンで<wbr>ひらく</a>
 </dialog>
 <script>

@@ -76,6 +76,16 @@ h1>span{display:block;white-space:nowrap}
 .sub{margin-top:8px;font-weight:800;font-size:clamp(.93rem,3.9vw,1.25rem);line-height:1.7}
 .chips{margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:12px;background:#fffdf9;box-shadow:var(--sh);font-weight:800;font-size:.84rem;line-height:1.5}
+.yaku{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;min-height:50px;margin-bottom:20px;padding:8px 18px;border-radius:14px;background:var(--orange);color:#fff;--die:transparent;font-weight:800;font-size:1.05rem;line-height:1.4;text-decoration:none;box-shadow:var(--sh)}
+.yaku:hover{filter:brightness(.92)}
+html:has(dialog[open]){overflow:hidden}
+dialog{width:min(94vw,520px);max-width:none;max-height:92vh;max-height:92dvh;padding:0;border:0;border-radius:20px;background:#fffdf9;color:var(--navy);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(11 35 88/.6)}
+dialog form{position:sticky;top:0;height:0;display:flex;justify-content:flex-end}
+dialog button{display:grid;place-items:center;width:46px;height:46px;margin:8px;padding:0;border:0;border-radius:50%;background:var(--navy);color:#fff;cursor:pointer}
+dialog button:focus-visible{outline-color:var(--orange);border-radius:50%}
+dialog button svg{width:22px;height:22px}
+dialog img{width:100%;height:auto}
 .scene{position:relative;overflow:hidden;border-radius:20px 20px 0 0}
 .scene>img{width:100%;height:auto}
 .scene .wave{position:absolute;left:0;bottom:-1px;width:100%;height:9%;color:var(--bg)}
@@ -212,6 +222,7 @@ footer :focus-visible{outline-color:#fff}
       <li><span class="o"><svg class="i" aria-hidden="true"><use href="#people"/></svg></span>親子で<wbr>対戦・共闘</li>
       <li><span class="g"><svg class="i" aria-hidden="true"><use href="#shield"/></svg></span>小学生に<wbr>やさしい</li>
     </ul>
+    <a class="yaku" id="yaku-open" href="assets/yaku-mori.jpg" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#die"/></svg>チンチロの<wbr>役一覧を<wbr>見る<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
   </div>
   <div class="scene">
     <img src="assets/hero-scene.webp?v=3" width="1600" height="836" fetchpriority="high" alt="チンチロのサイコロ3個とお椀をスマホで読み取る画面">
@@ -357,11 +368,25 @@ footer :focus-visible{outline-color:#fff}
   </ul>
   <p>運営：<a href="https://goisnoun.github.io/masked-fruit/">覆面フルーツカンパニー</a></p>
 </footer>
+<dialog id="yaku" aria-label="チンチロの役一覧">
+  <form method="dialog"><button aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></form>
+  <img src="assets/yaku-mori.jpg" width="1080" height="1920" loading="lazy" alt="チンチロの役一覧。強い順に、ピンゾロは1・1・1でいちばん強い役、アラシは同じ目が3つ（ピンゾロ以外）でとても強い、シゴロは4・5・6で強い役、目ありは同じ目が2つと残りの目で残りの目が大きいほど強い、ヒフミは1・2・3で弱い役、目なしは役がなくもう一度振れる（3回まで）">
+</dialog>
 <script>
 {
   const menu=document.getElementById('menu');
   document.addEventListener('click',e=>{if(!menu.querySelector('summary').contains(e.target))menu.open=false});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+
+  // 役一覧：画像をページ内で開く。背景のタップでも閉じる
+  const yaku=document.getElementById('yaku');
+  document.getElementById('yaku-open').addEventListener('click',e=>{
+    if(!yaku.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();
+    yaku.showModal();
+    yaku.scrollTop=0;
+  });
+  yaku.addEventListener('click',e=>{if(e.target===yaku)yaku.close()});
 
   // ショート動画：タップした1本だけプレーヤーに差し替え、画面外に出たらサムネイルへ戻す
   const list=document.getElementById('shorts'),arrows=document.querySelector('.arrows');

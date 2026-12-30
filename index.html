@@ -72,20 +72,8 @@ summary svg{width:28px;height:28px}
 h1{font-size:clamp(1.3rem,7.35vw,3rem);line-height:1.4}
 h1>span{display:block;white-space:nowrap}
 .u{text-decoration:underline;text-decoration-color:#ff6b00;text-decoration-thickness:.07em;text-underline-offset:.2em}
-.u.g{color:inherit;text-decoration-color:#2fa35b;text-decoration-thickness:.15em}
-.sub{margin-top:8px;font-weight:800;font-size:clamp(.93rem,3.9vw,1.25rem);line-height:1.7}
-.chips{margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
-.chips li{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:12px;background:#fffdf9;box-shadow:var(--sh);font-weight:800;font-size:.84rem;line-height:1.5}
-.yaku{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;min-height:50px;margin-bottom:20px;padding:8px 18px;border-radius:14px;background:var(--orange);color:#fff;--die:transparent;font-weight:800;font-size:1.05rem;line-height:1.4;text-decoration:none;box-shadow:var(--sh)}
-.yaku:hover{filter:brightness(.92)}
-html:has(dialog[open]){overflow:hidden}
-dialog{width:min(94vw,520px);max-width:none;max-height:92vh;max-height:92dvh;padding:0;border:0;border-radius:20px;background:#fffdf9;color:var(--navy);overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgb(11 35 88/.6)}
-dialog form{position:sticky;top:0;height:0;display:flex;justify-content:flex-end}
-dialog button{display:grid;place-items:center;width:46px;height:46px;margin:8px;padding:0;border:0;border-radius:50%;background:var(--navy);color:#fff;cursor:pointer}
-dialog button:focus-visible{outline-color:var(--orange);border-radius:50%}
-dialog button svg{width:22px;height:22px}
-dialog img{width:100%;height:auto}
+.one{display:flex;align-items:center;gap:.5em;width:fit-content;margin:16px 0 20px;padding:.45em 1em .45em .7em;border-radius:16px;background:var(--orange);color:#fff;font-weight:800;font-size:clamp(1.1rem,5.2vw,1.6rem);line-height:1.4}
+.one b{font-size:1.4em;font-weight:800;margin-inline:.08em}
 .scene{position:relative;overflow:hidden;border-radius:20px 20px 0 0}
 .scene>img{width:100%;height:auto}
 .scene .wave{position:absolute;left:0;bottom:-1px;width:100%;height:9%;color:var(--bg)}
@@ -169,15 +157,12 @@ footer :focus-visible{outline-color:#fff}
   .shorts li{flex-basis:max(230px,calc((100% - 42px)/4))}
   .why ol{grid-template-columns:repeat(2,1fr)}
   .shop{grid-template-columns:minmax(0,1fr) 200px;gap:40px;align-items:center}
-  .chips li{font-size:1rem;padding:9px 18px}
   .scene{border-radius:32px 32px 0 0}
   footer ul{display:flex;flex-wrap:wrap;gap:4px 32px}
 }
 @media(min-width:1020px){
   .hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:36px;align-items:center;padding-top:36px}
   h1{font-size:2.55rem}
-  .sub{font-size:1.08rem}
-  .chips li{font-size:.86rem;padding:8px 12px}
   .tag{font-size:.86rem}
   .blob{display:none}
   .fly{right:52%;top:10px;width:120px}
@@ -189,7 +174,7 @@ footer :focus-visible{outline-color:#fff}
 <svg class="defs" aria-hidden="true">
 <symbol id="die" viewBox="6 2 88 96"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="var(--die,#fff)" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M12 28 50 48 88 28M50 48V92" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g fill="currentColor"><g transform="matrix(38 20 -38 20 50 8)"><circle cx="0.25" cy="0.25" r=".092"/><circle cx="0.75" cy="0.25" r=".092"/><circle cx="0.5" cy="0.5" r=".092"/><circle cx="0.25" cy="0.75" r=".092"/><circle cx="0.75" cy="0.75" r=".092"/></g><g transform="matrix(38 20 0 44 12 28)"><circle cx="0.27" cy="0.27" r=".092"/><circle cx="0.73" cy="0.27" r=".092"/><circle cx="0.27" cy="0.73" r=".092"/><circle cx="0.73" cy="0.73" r=".092"/></g><g transform="matrix(38 -20 0 44 50 48)"><circle cx="0.28" cy="0.22" r=".092"/><circle cx="0.28" cy="0.5" r=".092"/><circle cx="0.28" cy="0.78" r=".092"/><circle cx="0.72" cy="0.22" r=".092"/><circle cx="0.72" cy="0.5" r=".092"/><circle cx="0.72" cy="0.78" r=".092"/></g></g></symbol>
 <symbol id="people" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="8.5" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 20c0-9 15-9 15 0ZM17.6 20c0-3-1-5-2.6-6.300 4-1.200 8 1 8 6.300Z"/></g></symbol>
-<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.500 20 5.500V12c0 5-4 8-8 9.500C8 20 4 17 4 12V5.500ZM8.200 12l2.800 2.800 5-5.300" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.500" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M10.500 18.500h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.500c5.500 0 9.500 3.500 9.500 8s-4 8-9.500 8c-1.500 0-3-.3-4.200-.8L3 20.500l1.300-4C3.200 15 2.500 13.400 2.500 11.500c0-4.500 4-8 9.500-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="currentColor"><circle cx="8" cy="11.500" r="1.300"/><circle cx="12" cy="11.500" r="1.300"/><circle cx="16" cy="11.500" r="1.300"/></g></symbol>
 <symbol id="go" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M7 12h9.500M12.500 7.500 17 12l-4.500 4.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -216,13 +201,7 @@ footer :focus-visible{outline-color:#fff}
   <svg class="fly" viewBox="0 0 200 90" aria-hidden="true"><path d="M6 46C40 8 90 2 130 28" fill="none" stroke="#0b2358" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 13"/><g color="#0b2358" transform="rotate(14 165 55)"><use href="#die" x="135" y="24" width="60" height="62"/></g></svg>
   <div class="text">
     <h1><span>本物の<wbr>サイコロで</span><span><span class="o u">遊ぶ</span>、<span class="o">チンチロ</span>の<wbr>ゲーム集</span></h1>
-    <p class="sub"><span class="g u">おうち</span>の<wbr>サイコロと<wbr>スマホで、<wbr>いっしょに<wbr>盛り<wbr>上がろう！</p>
-    <ul class="chips">
-      <li><svg class="i" aria-hidden="true"><use href="#die"/></svg>本物の<wbr>サイコロを<wbr>使う</li>
-      <li><span class="o"><svg class="i" aria-hidden="true"><use href="#people"/></svg></span>親子で<wbr>対戦・共闘</li>
-      <li><span class="g"><svg class="i" aria-hidden="true"><use href="#shield"/></svg></span>小学生に<wbr>やさしい</li>
-    </ul>
-    <a class="yaku" id="yaku-open" href="assets/yaku-mori.jpg" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#die"/></svg>チンチロの<wbr>役一覧を<wbr>見る<svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+    <p class="one"><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span>親の<wbr>スマホ<b>1台</b>で<wbr>あそべる！</span></p>
   </div>
   <div class="scene">
     <img src="assets/hero-scene.webp?v=3" width="1600" height="836" fetchpriority="high" alt="チンチロのサイコロ3個とお椀をスマホで読み取る画面">
@@ -368,25 +347,11 @@ footer :focus-visible{outline-color:#fff}
   </ul>
   <p>運営：<a href="https://goisnoun.github.io/masked-fruit/">覆面フルーツカンパニー</a></p>
 </footer>
-<dialog id="yaku" aria-label="チンチロの役一覧">
-  <form method="dialog"><button aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></form>
-  <img src="assets/yaku-mori.jpg" width="1080" height="1920" loading="lazy" alt="チンチロの役一覧。強い順に、ピンゾロは1・1・1でいちばん強い役、アラシは同じ目が3つ（ピンゾロ以外）でとても強い、シゴロは4・5・6で強い役、目ありは同じ目が2つと残りの目で残りの目が大きいほど強い、ヒフミは1・2・3で弱い役、目なしは役がなくもう一度振れる（3回まで）">
-</dialog>
 <script>
 {
   const menu=document.getElementById('menu');
   document.addEventListener('click',e=>{if(!menu.querySelector('summary').contains(e.target))menu.open=false});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
-
-  // 役一覧：画像をページ内で開く。背景のタップでも閉じる
-  const yaku=document.getElementById('yaku');
-  document.getElementById('yaku-open').addEventListener('click',e=>{
-    if(!yaku.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
-    e.preventDefault();
-    yaku.showModal();
-    yaku.scrollTop=0;
-  });
-  yaku.addEventListener('click',e=>{if(e.target===yaku)yaku.close()});
 
   // ショート動画：タップした1本だけプレーヤーに差し替え、画面外に出たらサムネイルへ戻す
   const list=document.getElementById('shorts'),arrows=document.querySelector('.arrows');

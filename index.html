@@ -95,6 +95,21 @@ h1>span{display:block;white-space:nowrap}
 .ready b{display:block;font-weight:800;font-size:1.08rem}
 .ready span{flex:1;font-size:.9rem}
 
+.bar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.arrows{display:flex;gap:8px}.arrows[hidden]{display:none}
+@media(hover:none){.arrows{display:none}}
+.arrows button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fffdf9;color:var(--navy);box-shadow:var(--sh);cursor:pointer}
+.arrows button:disabled{opacity:.35;cursor:default}
+#prev svg{transform:scaleX(-1)}
+.shorts{display:flex;gap:14px;margin-inline:-16px;padding:4px 16px 18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none}
+.shorts::-webkit-scrollbar{display:none}
+.shorts li{flex:0 0 min(66%,250px);scroll-snap-align:start}
+.short{display:block;text-decoration:none}
+.frame{position:relative;display:block;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--navy);box-shadow:var(--sh)}
+.frame img,.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 10px rgb(11 35 88/.4))}
+.cap{display:block;margin-top:10px;font-weight:800;font-size:.95rem;line-height:1.5}
+
 table{width:100%;margin:20px 0;border-collapse:collapse;line-height:1.5}
 th,td{padding:13px 8px 13px 0;text-align:left;border-bottom:2px solid var(--tan)}
 thead th{font-size:.875rem;color:var(--soft);padding-block:6px}
@@ -129,6 +144,7 @@ footer :focus-visible{outline-color:#fff}
   .btn{grid-column:2;margin-right:16px;align-self:start}
   .card h3{font-size:1.5rem}.card p{font-size:1rem}
   .items{grid-template-columns:repeat(3,1fr)}
+  .shorts li{flex-basis:max(230px,calc((100% - 42px)/4))}
   .why ol{grid-template-columns:repeat(2,1fr)}.why li:last-child{grid-column:1/-1}
   .chips li{font-size:1rem;padding:9px 18px}
   .scene{border-radius:32px 32px 0 0}
@@ -162,6 +178,7 @@ footer :focus-visible{outline-color:#fff}
     <summary aria-label="メニュー"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 6h22M3 14h22M3 22h22" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg></summary>
     <nav class="menu" aria-label="ページ内リンク">
       <a href="#games">ゲーム一覧</a>
+      <a href="#movie">動画</a>
       <a href="#rules">あ<wbr>そび方</a>
       <a href="#why">本物の<wbr>サイコロを<wbr>使う<wbr>理由</a>
       <a href="#need">必要な<wbr>もの</a>
@@ -223,6 +240,42 @@ footer :focus-visible{outline-color:#fff}
     </li>
   </ul>
   <a class="ready" href="#need"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span><b>サイコロは<wbr>3つ用意してね</b>100均の<wbr>サイコロ3個とお椀と<wbr>スマホで、<wbr>親子で<wbr>遊べる<wbr>無料ブラウザゲーム</span><svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
+</section>
+
+<section class="movie" id="movie">
+  <div class="bar">
+    <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>動画で<wbr>見てみよう</span></h2>
+    <div class="arrows" hidden>
+      <button type="button" id="prev" aria-label="前の動画"><svg class="i" aria-hidden="true"><use href="#next"/></svg></button>
+      <button type="button" id="fwd" aria-label="次の動画"><svg class="i" aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+  </div>
+  <ul class="shorts" id="shorts">
+    <li>
+      <a class="short" href="https://www.youtube.com/shorts/dq1ayhVsW40" data-id="dq1ayhVsW40" data-title="7超えてる！出目越えで喜ぶ親子と、暴れ始める犬">
+        <span class="frame"><img src="https://i.ytimg.com/vi/dq1ayhVsW40/oar2.jpg" width="720" height="1280" loading="lazy" alt=""><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#f26200"/><path d="M26 20.500v23L45 32Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <span class="cap">7超えてる！<wbr>出目越えで<wbr>喜ぶ親子と、<wbr>暴れ始める<wbr>犬</span>
+      </a>
+    </li>
+    <li>
+      <a class="short" href="https://www.youtube.com/shorts/_WtWXwPbEKU" data-id="_WtWXwPbEKU" data-title="親子対戦で天丼自爆した父">
+        <span class="frame"><img src="https://i.ytimg.com/vi/_WtWXwPbEKU/oar2.jpg" width="720" height="1280" loading="lazy" alt=""><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#f26200"/><path d="M26 20.500v23L45 32Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <span class="cap">親子対戦で<wbr>天丼自爆した<wbr>父</span>
+      </a>
+    </li>
+    <li>
+      <a class="short" href="https://www.youtube.com/shorts/wbwaaBdw9G0" data-id="wbwaaBdw9G0" data-title="行くぞー、チロモン召喚！サイコロ3個とお椀で戦う親子ゲーム">
+        <span class="frame"><img src="https://i.ytimg.com/vi/wbwaaBdw9G0/oar2.jpg" width="720" height="1280" loading="lazy" alt=""><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#f26200"/><path d="M26 20.500v23L45 32Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <span class="cap">行く<wbr>ぞー、<wbr>チロモン召喚！<wbr>サイコロ3個とお椀で<wbr>戦う<wbr>親子ゲーム</span>
+      </a>
+    </li>
+    <li>
+      <a class="short" href="https://www.youtube.com/shorts/hgpLuBcFBzU" data-id="hgpLuBcFBzU" data-title="出目越えボーナスでオーバーキル決着">
+        <span class="frame"><img src="https://i.ytimg.com/vi/hgpLuBcFBzU/oar2.jpg" width="720" height="1280" loading="lazy" alt=""><svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#f26200"/><path d="M26 20.500v23L45 32Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <span class="cap">出目越えボーナスで<wbr>オーバーキル決着</span>
+      </a>
+    </li>
+  </ul>
 </section>
 
 <section class="rules" id="rules">
@@ -295,6 +348,42 @@ footer :focus-visible{outline-color:#fff}
   const menu=document.getElementById('menu');
   document.addEventListener('click',e=>{if(!menu.querySelector('summary').contains(e.target))menu.open=false});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+
+  // ショート動画：タップした1本だけプレーヤーに差し替え、画面外に出たらサムネイルへ戻す
+  const list=document.getElementById('shorts'),arrows=document.querySelector('.arrows');
+  const prev=document.getElementById('prev'),fwd=document.getElementById('fwd');
+  let playing=null;
+  const stop=()=>{if(playing){playing.frame.replaceWith(playing.link);playing=null}};
+  const seen=new IntersectionObserver(es=>{for(const e of es)if(e.intersectionRatio<.25&&playing&&e.target.contains(playing.frame))stop()},{threshold:.25});
+  for(const li of list.children)seen.observe(li);
+  list.addEventListener('click',e=>{
+    const link=e.target.closest('.short');
+    if(!link||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();
+    stop();
+    const box=document.createElement('div'),frame=document.createElement('div'),v=document.createElement('iframe');
+    frame.className='frame';
+    v.title=link.dataset.title;
+    v.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    v.referrerPolicy='strict-origin-when-cross-origin';
+    v.src=`https://www.youtube-nocookie.com/embed/${link.dataset.id}?autoplay=1&playsinline=1&rel=0`;
+    frame.append(v);
+    box.append(frame,link.querySelector('.cap').cloneNode(true));
+    link.replaceWith(box);
+    playing={frame:box,link};
+    v.focus({preventScroll:true});
+  });
+  const update=()=>{
+    const max=list.scrollWidth-list.clientWidth;
+    arrows.hidden=max<4;
+    prev.disabled=list.scrollLeft<4;
+    fwd.disabled=list.scrollLeft>max-4;
+  };
+  const step=d=>list.scrollBy({left:d*(list.children[1].offsetLeft-list.children[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  prev.addEventListener('click',()=>step(-1));
+  fwd.addEventListener('click',()=>step(1));
+  list.addEventListener('scroll',update,{passive:true});
+  new ResizeObserver(update).observe(list);
 }
 </script>
 </body>

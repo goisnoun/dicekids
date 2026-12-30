@@ -82,7 +82,6 @@ h1>span{display:block;white-space:nowrap}
 .tag.b{right:1.2%;bottom:9.2%;min-width:25.4%;min-height:11.2%;justify-content:center}
 .tag.c{left:1.6%;top:4%}
 .tag.c .i{width:2em;height:2em;color:var(--green)}
-.offline{margin-top:6px;color:var(--soft);font-size:.82rem;line-height:1.6}
 
 .games{padding-top:18px}
 .cards{display:grid;gap:14px}
@@ -155,6 +154,7 @@ footer{margin-top:20px;padding:34px var(--gap) 40px;background:var(--navy);color
 footer img{width:190px;height:auto}
 footer ul{margin:16px 0 10px}
 footer a{display:inline-block;padding:9px 0;text-underline-offset:4px}
+footer .offline{margin-top:14px;font-size:.82rem;line-height:1.7;opacity:.85}
 footer :focus-visible{outline-color:#fff}
 
 @media(max-width:480px){table{font-size:.9rem}th,td{padding-right:6px}tbody th{font-size:.95rem}}
@@ -176,7 +176,6 @@ footer :focus-visible{outline-color:#fff}
   .hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:36px;align-items:center;padding-top:36px}
   h1{font-size:min(2.55rem,3.4vw)}
   .tag{font-size:.86rem}
-  .offline{grid-column:2;margin-top:-30px}
   .blob{display:none}
   .fly{right:52%;top:10px;width:120px}
 }
@@ -223,7 +222,6 @@ footer :focus-visible{outline-color:#fff}
     <p class="tag b"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>3つの<wbr>サイコロで<wbr>判定</span></p>
     <p class="tag c"><svg class="i" aria-hidden="true"><use href="#shield"/></svg><span>安心の<wbr>広告無し<br>＆<span class="g">非通信プレイ</span>※</span></p>
   </div>
-  <p class="offline">※はじめに<wbr>1回、<wbr>通信が<wbr>必要です。<wbr>ホーム画面に<wbr>追加すると、<wbr>通信なしで<wbr>遊べます。</p>
 </section>
 
 <section class="games" id="games">
@@ -362,6 +360,7 @@ footer :focus-visible{outline-color:#fff}
     <li><a href="https://goisnoun.github.io/chirotaro/">鬼すぎチロ太郎 〜共闘無理ゲー〜</a></li>
   </ul>
   <p>運営：<a href="https://goisnoun.github.io/masked-fruit/">覆面フルーツカンパニー</a></p>
+  <p class="offline">※非通信プレイは、<wbr>はじめに<wbr>1回、<wbr>通信が<wbr>必要です。<wbr>ホーム画面に<wbr>追加すると、<wbr>通信なしで<wbr>遊べます。</p>
 </footer>
 <dialog id="qr" aria-labelledby="qr-name">
   <form method="dialog"><button aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></form>

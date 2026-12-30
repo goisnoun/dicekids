@@ -91,7 +91,7 @@ h1>span{display:block;white-space:nowrap}
 .pic img{width:100%;height:100%;object-fit:contain}
 .pic.monster{background:#ffe3b5}
 .pic.oni{background:#2b1a14;padding:6px}
-.pic.mori{aspect-ratio:4/3}.pic.mori img{object-fit:cover}
+.pic.mori{background:#e3efd0;padding:6px}
 .body{padding-right:4px}
 .badge{display:inline-flex;align-items:center;gap:5px;background:var(--c);color:#fff;font-weight:800;font-size:.8rem;line-height:1.4;padding:3px 11px;border-radius:99px}
 .card h3{margin:5px 0 3px}
@@ -151,7 +151,7 @@ footer :focus-visible{outline-color:#fff}
 @media(max-width:359px){td{word-break:normal;overflow-wrap:anywhere}.tag{font-size:.58rem}.card h3{font-size:1rem}.badge{font-size:.75rem;padding-inline:8px}}
 @media(min-width:760px){
   .card{grid-template-columns:30% 1fr;grid-template-rows:1fr auto;gap:12px 28px;padding:14px}
-  .pic,.pic.mori{grid-row:1/3;aspect-ratio:16/10}
+  .pic{grid-row:1/3;aspect-ratio:16/10}
   .body{align-self:end;padding-right:16px}
   .btn{grid-column:2;margin-right:16px;align-self:start}
   .card h3{font-size:1.5rem}.card p{font-size:1rem}
@@ -224,6 +224,15 @@ footer :focus-visible{outline-color:#fff}
 <section class="games" id="games">
   <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>チンチロの<wbr>ゲーム一覧</span></h2>
   <ul class="cards">
+    <li class="card" style="--c:var(--navy)">
+      <div class="pic mori"><img src="assets/logo-mori.webp" width="900" height="871" loading="lazy" alt="チンチロの森のロゴ"></div>
+      <div class="body">
+        <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>2〜4人対戦</span>
+        <h3>チンチロの<wbr>森</h3>
+        <p>絵本<wbr>「森の<wbr>どうぶつと<wbr>おいしい<wbr>スープ」&#8288;の<wbr>世界で<wbr>遊ぶ、<wbr>みんなで<wbr>ワイワイの<wbr>チンチロ。<wbr>勝つたび木の<wbr>実が<wbr>増える。</p>
+      </div>
+      <a class="btn" href="https://goisnoun.github.io/chinchiro-mori/" aria-label="チンチロの森であそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
+    </li>
     <li class="card" style="--c:var(--orange)">
       <div class="pic monster"><img src="assets/logo-chinchiro.png" width="900" height="900" loading="lazy" alt="チンチロモンスターのロゴ"></div>
       <div class="body">
@@ -241,15 +250,6 @@ footer :focus-visible{outline-color:#fff}
         <p>家来3人で<wbr>サイコロを<wbr>振って<wbr>鬼に<wbr>挑む共闘ゲーム。<wbr>討伐確率は<span class="nb">約30%</span>・<span class="nb">約10%</span>・<span class="nb">約1%</span>。</p>
       </div>
       <a class="btn" href="https://goisnoun.github.io/chirotaro/" aria-label="鬼すぎチロ太郎であそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
-    </li>
-    <li class="card" style="--c:var(--navy)">
-      <div class="pic mori"><img src="assets/kv-mori.webp" width="1200" height="900" loading="lazy" alt="大きなスープ鍋を森のどうぶつたちが囲む、チンチロの森のメインビジュアル"></div>
-      <div class="body">
-        <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>みんなで<wbr>チンチロ</span>
-        <h3>チンチロの<wbr>森</h3>
-        <p>絵本<wbr>「森の<wbr>どうぶつと<wbr>おいしい<wbr>スープ」&#8288;の<wbr>世界で<wbr>遊ぶ、<wbr>みんなで<wbr>ワイワイの<wbr>チンチロ。<wbr>勝つたび木の<wbr>実が<wbr>増える。</p>
-      </div>
-      <a class="btn" href="https://goisnoun.github.io/chinchiro-mori/" aria-label="チンチロの森であそぶ">あ<wbr>そぶ<svg class="i" aria-hidden="true"><use href="#go"/></svg></a>
     </li>
   </ul>
   <a class="ready" href="#need"><svg class="i" aria-hidden="true"><use href="#die"/></svg><span><b>サイコロは<wbr>3つ用意してね</b>100均の<wbr>サイコロ3個とお椀と<wbr>スマホで、<wbr>親子で<wbr>遊べる<wbr>無料ブラウザゲーム</span><svg class="i" aria-hidden="true"><use href="#next"/></svg></a>
@@ -351,9 +351,9 @@ footer :focus-visible{outline-color:#fff}
 <footer>
   <img src="assets/logo-white.svg" width="415" height="116" loading="lazy" alt="dicekids（ダイスきっず）">
   <ul>
+    <li><a href="https://goisnoun.github.io/chinchiro-mori/">チンチロの<wbr>森</a></li>
     <li><a href="https://goisnoun.github.io/dice-battle-v2/">チンチロモンスター</a></li>
     <li><a href="https://goisnoun.github.io/chirotaro/">鬼すぎチロ太郎 〜共闘無理ゲー〜</a></li>
-    <li><a href="https://goisnoun.github.io/chinchiro-mori/">チンチロの<wbr>森</a></li>
   </ul>
   <p>運営：<a href="https://goisnoun.github.io/masked-fruit/">覆面フルーツカンパニー</a></p>
 </footer>

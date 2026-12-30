@@ -127,6 +127,10 @@ tbody th{font-size:1.05rem;font-weight:800;white-space:nowrap}
 .items small{display:block;font-size:.9rem;font-weight:500;color:var(--soft)}
 .buy ul{list-style:disc;margin:16px 0;padding-left:1.3em}
 .buy li::marker{color:var(--orange)}
+.shop{display:grid;gap:22px}
+figure{margin:0;width:100%;max-width:320px;justify-self:center}
+figure img{width:100%;height:auto;border-radius:16px}
+figcaption{margin-top:8px;text-align:center;font-size:.9rem;color:var(--soft)}
 .note{color:var(--soft);font-size:.9rem}
 
 footer{margin-top:20px;padding:34px var(--gap) 40px;background:var(--navy);color:#fff;border-radius:28px 28px 0 0}
@@ -145,7 +149,8 @@ footer :focus-visible{outline-color:#fff}
   .card h3{font-size:1.5rem}.card p{font-size:1rem}
   .items{grid-template-columns:repeat(3,1fr)}
   .shorts li{flex-basis:max(230px,calc((100% - 42px)/4))}
-  .why ol{grid-template-columns:repeat(2,1fr)}.why li:last-child{grid-column:1/-1}
+  .why ol{grid-template-columns:repeat(2,1fr)}
+  .shop{grid-template-columns:minmax(0,1fr) clamp(220px,30%,320px);gap:40px;align-items:center}
   .chips li{font-size:1rem;padding:9px 18px}
   .scene{border-radius:32px 32px 0 0}
   footer ul{display:flex;flex-wrap:wrap;gap:4px 32px}
@@ -304,7 +309,6 @@ footer :focus-visible{outline-color:#fff}
     <li><div><h3>全員の<wbr>目が、<wbr>サイコロと<wbr>相手の<wbr>顔を<wbr>見るから</h3><p>画面の<wbr>中の<wbr>サイコロだと、<wbr>つい<wbr>自分の<wbr>画面に<wbr>見入ってしまいます。<wbr>本物の<wbr>サイコロが<wbr>お椀の<wbr>中で<wbr>転がると、<wbr>子どもも<wbr>大人も、<wbr>みんなの<wbr>視線が<wbr>同じ<wbr>場所に<wbr>集まります。<wbr>「出るな、<wbr>出るな」<wbr>「やった！」&#8288;の<wbr>声も<wbr>自然に<wbr>上がります。</p></div></li>
     <li><div><h3>いかさまが、<wbr>できないから</h3><p>本物の<wbr>サイコロは、<wbr>誰にも<wbr>細工が<wbr>できません。<wbr>強い役が<wbr>出ても、<wbr>弱い役が<wbr>出ても、<wbr>それは<wbr>本当の<wbr>運。<wbr>だから<wbr>負けても<wbr>納得できるし、<wbr>勝ったら<wbr>心から<wbr>喜べます。</p></div></li>
     <li><div><h3>遊びながら、<wbr>数と<wbr>確率に<wbr>触れられるから</h3><p>サイコロの<wbr>目を<wbr>数える、<wbr>合計を<wbr>考える、<wbr>あと<wbr>何が<wbr>出れば<wbr>勝てるか<wbr>予想する。<wbr>チンチロは、<wbr>遊んでいるだけで<wbr>自然に<wbr>数や<wbr>確率と<wbr>触れ合う<wbr>遊びです。</p></div></li>
-    <li><div><h3>誰でも、<span class="nb">今<wbr>日から<wbr>入れるから</span></h3><p>必要なのは、<wbr>同じ<wbr>大きさの<wbr>サイコロ3個とお椀、<wbr>そして<wbr>スマホ1台。<wbr>全部<wbr>100均で<wbr>そろいます。<wbr>アプリの<wbr>インストールも<wbr>いりません。</p></div></li>
     <li><div><h3>スマホは<wbr>脇役、<wbr>人間が<wbr>主役だから</h3><p>dicekids では、<wbr>スマホの<wbr>仕事は<wbr>「目を<wbr>読むこと」&#8288;と<wbr>「盛り上げる<wbr>こと」&#8288;だけです。<wbr>サイコロを<wbr>振るのも、<wbr>ドキドキするのも、<wbr>喜ぶのも<wbr>人間です。</p></div></li>
   </ol>
   <p class="close">サイコロ3個とお椀が<wbr>あれば、<wbr>今日の<wbr>食卓が<wbr>遊び場に<wbr>なります。<wbr>dicekids の<wbr>チンチロで、<wbr>親子の<span class="nb">「もう一回！」を</span><wbr>どうぞ。</p>
@@ -322,13 +326,16 @@ footer :focus-visible{outline-color:#fff}
 
 <section class="buy" id="buy">
   <h2><svg class="i" aria-hidden="true"><use href="#die"/></svg><span>サイコロは<wbr>どこで<wbr>買える？</span></h2>
-  <div class="panel">
+  <div class="panel shop">
+  <div>
   <p class="lead">100均<wbr>（ダイソー／セリア／キャンドゥ）&#8288;で<wbr>買えます。<wbr>売り場の<wbr>目安は、<wbr>おもちゃ・<wbr>ゲーム売り場や<wbr>パーティーグッズ売り場。<wbr>お椀も<wbr>同じ店で<wbr>そろいます。</p>
   <ul>
     <li>同じ<wbr>大きさの<wbr>サイコロを<wbr>3個そろえてください。</li>
     <li>大きめの<wbr>サイコロの<wbr>方が、<wbr>スマホで<wbr>読み取りやすいです。</li>
   </ul>
   <p class="note">※店舗ごとの<wbr>在庫は<wbr>店に<wbr>よります。</p>
+  </div>
+  <figure><img src="assets/dice-package.webp" width="616" height="650" loading="lazy" alt="袋に入った4個入りのサイコロ"><figcaption>実際に<wbr>買った<wbr>サイコロ<wbr>（4個入り）</figcaption></figure>
   </div>
 </section>
 

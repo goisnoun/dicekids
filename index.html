@@ -72,8 +72,7 @@ summary svg{width:28px;height:28px}
 h1{font-size:clamp(1.3rem,7.35vw,3rem);line-height:1.4}
 h1>span{display:block;white-space:nowrap}
 .u{text-decoration:underline;text-decoration-color:#ff6b00;text-decoration-thickness:.07em;text-underline-offset:.2em}
-.one{display:flex;align-items:center;gap:.5em;width:fit-content;margin:16px 0 20px;padding:.45em 1em .45em .7em;border-radius:16px;background:var(--orange);color:#fff;font-weight:800;font-size:clamp(1.1rem,5.2vw,1.6rem);line-height:1.4}
-.one b{font-size:1.4em;font-weight:800;margin-inline:.08em}
+.hero .text{margin-bottom:20px}
 .scene{position:relative;overflow:hidden;border-radius:20px 20px 0 0}
 .scene>img{width:100%;height:auto}
 .scene .wave{position:absolute;left:0;bottom:-1px;width:100%;height:9%;color:var(--bg)}
@@ -174,7 +173,6 @@ footer :focus-visible{outline-color:#fff}
 <svg class="defs" aria-hidden="true">
 <symbol id="die" viewBox="6 2 88 96"><path d="M50 8 88 28V72L50 92 12 72V28Z" fill="var(--die,#fff)" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M12 28 50 48 88 28M50 48V92" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g fill="currentColor"><g transform="matrix(38 20 -38 20 50 8)"><circle cx="0.25" cy="0.25" r=".092"/><circle cx="0.75" cy="0.25" r=".092"/><circle cx="0.5" cy="0.5" r=".092"/><circle cx="0.25" cy="0.75" r=".092"/><circle cx="0.75" cy="0.75" r=".092"/></g><g transform="matrix(38 20 0 44 12 28)"><circle cx="0.27" cy="0.27" r=".092"/><circle cx="0.73" cy="0.27" r=".092"/><circle cx="0.27" cy="0.73" r=".092"/><circle cx="0.73" cy="0.73" r=".092"/></g><g transform="matrix(38 -20 0 44 50 48)"><circle cx="0.28" cy="0.22" r=".092"/><circle cx="0.28" cy="0.5" r=".092"/><circle cx="0.28" cy="0.78" r=".092"/><circle cx="0.72" cy="0.22" r=".092"/><circle cx="0.72" cy="0.5" r=".092"/><circle cx="0.72" cy="0.78" r=".092"/></g></g></symbol>
 <symbol id="people" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="8.5" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 20c0-9 15-9 15 0ZM17.6 20c0-3-1-5-2.6-6.300 4-1.200 8 1 8 6.300Z"/></g></symbol>
-<symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.500" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M10.500 18.500h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.500c5.500 0 9.500 3.500 9.500 8s-4 8-9.500 8c-1.500 0-3-.3-4.200-.8L3 20.500l1.300-4C3.200 15 2.500 13.400 2.500 11.500c0-4.500 4-8 9.500-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="currentColor"><circle cx="8" cy="11.500" r="1.300"/><circle cx="12" cy="11.500" r="1.300"/><circle cx="16" cy="11.500" r="1.300"/></g></symbol>
 <symbol id="go" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M7 12h9.500M12.500 7.500 17 12l-4.500 4.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -201,7 +199,6 @@ footer :focus-visible{outline-color:#fff}
   <svg class="fly" viewBox="0 0 200 90" aria-hidden="true"><path d="M6 46C40 8 90 2 130 28" fill="none" stroke="#0b2358" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 13"/><g color="#0b2358" transform="rotate(14 165 55)"><use href="#die" x="135" y="24" width="60" height="62"/></g></svg>
   <div class="text">
     <h1><span>本物の<wbr>サイコロと</span><span><span class="o u">スマホ1台</span>で<wbr>遊ぶ、</span><span>新しい<wbr><span class="o">チンチロ</span>ゲーム</span></h1>
-    <p class="one"><svg class="i" aria-hidden="true"><use href="#phone"/></svg><span>親の<wbr>スマホ<b>1台</b>で<wbr>あそべる！</span></p>
   </div>
   <div class="scene">
     <img src="assets/hero-scene.webp?v=3" width="1600" height="836" fetchpriority="high" alt="チンチロのサイコロ3個とお椀をスマホで読み取る画面">

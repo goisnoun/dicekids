@@ -108,6 +108,18 @@ h1>span{display:block;white-space:nowrap}
 .pic img{width:78%;height:auto}
 .monster>div{background:#ffe9a8}.mori>div{background:#e3efd0}.oni>div{background:#1b1420}
 .oni img{width:90%}
+/* ゲームの丸枠：タップで次の画像へ */
+.pic{margin-bottom:22px}
+.pic .ring,.pic .ring>div{isolation:isolate}.pic .ring>div{position:relative}
+.s{position:absolute;inset:0;display:grid;place-items:center;background:inherit;transform:translateX(101%);visibility:hidden}
+.s.on{transform:none;visibility:visible;transition:transform .45s ease}
+.s.out{transform:translateX(-101%);visibility:visible;transition:transform .45s ease}
+.pic img.full{width:100%;height:100%;object-fit:cover}
+.next{position:absolute;inset:0;border:0;border-radius:50%;background:none;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent}
+.next svg{position:absolute;right:-12px;top:50%;width:44px;height:44px;margin-top:-22px;padding:9px;border:3px solid #fff;border-radius:50%;background:var(--blue)}
+.dots{position:absolute;left:0;right:0;top:100%;margin-top:12px;display:flex;justify-content:center;gap:8px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#c3d3f8}.dots i.on{background:var(--blue)}
+.next[hidden],.dots[hidden]{display:none}
 .body{display:grid;gap:8px;justify-items:center}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 18px 6px 14px;border-radius:99px;background:var(--blue);color:#fff;font-weight:800;font-size:clamp(1.1rem,1rem + .5vw,1.3rem);line-height:1.4}
 .badge .i{color:var(--yellow)}
@@ -202,7 +214,7 @@ dialog button svg{width:20px;height:20px}
   h1{font-size:min(3.5rem,4.5vw)}
   .tags{max-width:500px;gap:12px}.tags li{min-height:60px;padding-inline:14px;gap:9px;font-size:min(1.1rem,1.55vw)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene img.on,.scene img.out{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene img.on,.scene img.out,.s.on,.s.out{transition:none}}
 </style>
 </head>
 <body>
@@ -257,7 +269,7 @@ dialog button svg{width:20px;height:20px}
   <h2><svg class="trio" aria-hidden="true"><use href="#trio"/></svg><span>チンチロの<wbr>ゲーム一覧</span></h2>
   <ul class="cards">
     <li class="card">
-      <div class="pic"><div class="ring mori"><div><img src="assets/logo-mori.webp" width="900" height="871" loading="lazy" alt="チンチロの森のロゴ"></div></div><svg class="dw" viewBox="0 0 180 170" aria-hidden="true"><use href="#dw"/></svg><svg class="dy" viewBox="0 0 180 180" aria-hidden="true"><use href="#dy"/></svg><svg class="db" viewBox="0 0 160 160" aria-hidden="true"><use href="#db"/></svg></div>
+      <div class="pic"><div class="ring mori"><div><span class="s on"><img src="assets/logo-mori.webp" width="900" height="871" loading="lazy" alt="チンチロの森のロゴ"></span><span class="s"><img class="full" src="assets/hero-mori.jpg" width="900" height="900" loading="lazy" alt="お椀のサイコロ3個を読み取っている画面"></span><span class="s"><img class="full" src="assets/game-mori-friends.jpg" width="720" height="720" loading="lazy" alt="森のどうぶつたち"></span><span class="s"><img class="full" src="assets/game-mori-board.jpg" width="720" height="720" loading="lazy" alt="どうぶつたちのコマが並ぶ盤で「3・4・4と読めた」と出ている画面"></span></div></div><svg class="dw" viewBox="0 0 180 170" aria-hidden="true"><use href="#dw"/></svg><svg class="dy" viewBox="0 0 180 180" aria-hidden="true"><use href="#dy"/></svg><svg class="db" viewBox="0 0 160 160" aria-hidden="true"><use href="#db"/></svg><button class="next" type="button" aria-label="チンチロの森の次の画像を見る" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="dots" aria-hidden="true" hidden><i class="on"></i><i></i><i></i><i></i></span></div>
       <div class="body">
         <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>2〜4人対戦</span>
         <h3>チンチロの<wbr>森</h3>
@@ -266,7 +278,7 @@ dialog button svg{width:20px;height:20px}
       </div>
     </li>
     <li class="card">
-      <div class="pic"><div class="ring monster"><div><img src="assets/logo-chinchiro.png" width="900" height="900" loading="lazy" alt="チンチロモンスターのロゴ"></div></div><svg class="dw" viewBox="0 0 180 170" aria-hidden="true"><use href="#dw"/></svg><svg class="dy" viewBox="0 0 180 180" aria-hidden="true"><use href="#dy"/></svg><svg class="db" viewBox="0 0 160 160" aria-hidden="true"><use href="#db"/></svg></div>
+      <div class="pic"><div class="ring monster"><div><span class="s on"><img src="assets/logo-chinchiro.png" width="900" height="900" loading="lazy" alt="チンチロモンスターのロゴ"></span><span class="s"><img class="full" src="assets/hero-monster.jpg" width="900" height="900" loading="lazy" alt="サイコロの目 4・5・6 を読み取った画面"></span><span class="s"><img class="full" src="assets/game-monster-kids.jpg" width="720" height="720" loading="lazy" alt="対戦する2人のキャラクター"></span><span class="s"><img class="full" src="assets/game-monster-bird.jpg" width="720" height="720" loading="lazy" alt="召喚されるモンスター"></span></div></div><svg class="dw" viewBox="0 0 180 170" aria-hidden="true"><use href="#dw"/></svg><svg class="dy" viewBox="0 0 180 180" aria-hidden="true"><use href="#dy"/></svg><svg class="db" viewBox="0 0 160 160" aria-hidden="true"><use href="#db"/></svg><button class="next" type="button" aria-label="チンチロモンスターの次の画像を見る" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="dots" aria-hidden="true" hidden><i class="on"></i><i></i><i></i><i></i></span></div>
       <div class="body">
         <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>2人対戦</span>
         <h3>チンチロモンスター</h3>
@@ -275,7 +287,7 @@ dialog button svg{width:20px;height:20px}
       </div>
     </li>
     <li class="card">
-      <div class="pic"><div class="ring oni"><div><img src="assets/logo-chirotaro.png" width="900" height="472" loading="lazy" alt="鬼すぎチロ太郎 〜共闘無理ゲー〜のロゴ"></div></div><svg class="dw" viewBox="0 0 180 170" aria-hidden="true"><use href="#dw"/></svg><svg class="dy" viewBox="0 0 180 180" aria-hidden="true"><use href="#dy"/></svg><svg class="db" viewBox="0 0 160 160" aria-hidden="true"><use href="#db"/></svg></div>
+      <div class="pic"><div class="ring oni"><div><span class="s on"><img src="assets/logo-chirotaro.png" width="900" height="472" loading="lazy" alt="鬼すぎチロ太郎 〜共闘無理ゲー〜のロゴ"></span><span class="s"><img class="full" src="assets/hero-game.jpg" width="900" height="900" loading="lazy" alt="赤鬼とたたかっている画面"></span><span class="s"><img class="full" src="assets/game-oni-party.jpg" width="720" height="720" loading="lazy" alt="4人がそろう号令の場面"></span><span class="s"><img class="full" src="assets/game-oni-damage.jpg" width="720" height="720" loading="lazy" alt="一斉攻撃で144ダメージの場面"></span></div></div><svg class="dw" viewBox="0 0 180 170" aria-hidden="true"><use href="#dw"/></svg><svg class="dy" viewBox="0 0 180 180" aria-hidden="true"><use href="#dy"/></svg><svg class="db" viewBox="0 0 160 160" aria-hidden="true"><use href="#db"/></svg><button class="next" type="button" aria-label="鬼すぎチロ太郎の次の画像を見る" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="dots" aria-hidden="true" hidden><i class="on"></i><i></i><i></i><i></i></span></div>
       <div class="body">
         <span class="badge"><svg class="i" aria-hidden="true"><use href="#people"/></svg>3人共闘・無理ゲー</span>
         <h3>鬼すぎチロ太郎 <span class="nb">〜共闘無理ゲー〜</span></h3>
@@ -421,6 +433,34 @@ dialog button svg{width:20px;height:20px}
     stop.addEventListener('click',()=>play(!timer));
     play(!matchMedia('(prefers-reduced-motion:reduce)').matches);
   }
+
+  // ゲームの丸枠は、タップするたびに次の画像へ（最後まで行ったらロゴに戻る）
+  document.querySelectorAll('.pic').forEach(pic=>{
+    const s=[...pic.querySelectorAll('.s')],dots=pic.querySelector('.dots'),b=pic.querySelector('.next');
+    let now=0,busy=false;
+    // 読み込めたら true。失敗したら1回だけ読み直し、それでもだめならその画像は飛ばす
+    const ready=async img=>{
+      img.loading='eager';
+      for(let i=0;i<2;i++){
+        if(i)img.src=img.src;
+        try{await img.decode();return true}catch{}
+      }
+      return false;
+    };
+    b.hidden=dots.hidden=false;
+    b.addEventListener('click',async()=>{
+      if(busy)return;busy=true;
+      let to=now;
+      do to=(to+1)%s.length;while(to!==now&&!await ready(s[to].querySelector('img')));
+      if(to===now){busy=false;return}
+      s.forEach(x=>x.classList.remove('out'));
+      s[to].getBoundingClientRect();
+      s[now].classList.replace('on','out');s[to].classList.add('on');
+      dots.children[now].classList.remove('on');dots.children[to].classList.add('on');
+      now=to;busy=false;
+      s[(to+1)%s.length].querySelector('img').loading='eager';
+    });
+  });
 
   // PCでは「あそぶ」でQRコードを出す。スマホ・タブレットはそのままゲームへ
   const qr=document.getElementById('qr'),pc=matchMedia('(hover:hover) and (pointer:fine)');
